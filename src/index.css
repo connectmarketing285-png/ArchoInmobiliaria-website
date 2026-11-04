@@ -35,6 +35,25 @@
 
   --font-weight-normal: 400;
   --font-weight-bold: 700;
+
+  /* Balanceo corto de una etiqueta que se toca (gira desde el gancho). */
+  --animate-balanceo: balanceo 900ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes balanceo {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(2deg);
+    }
+    55% {
+      transform: rotate(-1.2deg);
+    }
+    80% {
+      transform: rotate(0.4deg);
+    }
+  }
 }
 
 @layer base {
@@ -62,6 +81,30 @@
     outline-offset: 3px;
   }
 
+  /* Sobre crema el dorado claro no llega a 3:1; el foco pasa a verde. */
+  .sobre-crema :focus-visible {
+    outline-color: var(--color-verde-profundo);
+  }
+
+  ::selection {
+    background: var(--color-dorado-claro);
+    color: var(--color-verde-profundo);
+  }
+
+  html {
+    scrollbar-color: var(--color-verde-medio) var(--color-verde-profundo);
+    caret-color: var(--color-dorado-claro);
+  }
+
+  .sobre-crema {
+    caret-color: var(--color-verde-profundo);
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -72,4 +115,73 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/*
+ * Mundo: el tablero de llaves.
+ * Una sola forma —la etiqueta de llavero— repetida a todas las escalas.
+ */
+
+/* Etiqueta: esquinas superiores redondas y un ojal perforado de verdad
+   (máscara), así se ve el tablero a través del agujero. */
+@utility etiqueta {
+  --ojal-y: 0.875rem;
+  --ojal-r: 0.4375rem;
+  border-radius: 1.75rem 1.75rem 0.625rem 0.625rem;
+  -webkit-mask: radial-gradient(circle at var(--ojal-x, 50%) var(--ojal-y), #0000 var(--ojal-r), #000 calc(var(--ojal-r) + 0.5px));
+  mask: radial-gradient(circle at var(--ojal-x, 50%) var(--ojal-y), #0000 var(--ojal-r), #000 calc(var(--ojal-r) + 0.5px));
+}
+
+@utility etiqueta-grande {
+  --ojal-y: 1.25rem;
+  --ojal-r: 0.625rem;
+  border-radius: 2.5rem 2.5rem 1rem 1rem;
+}
+
+/* La sombra va en un contenedor sin máscara: la máscara la recortaría. */
+@utility colgante {
+  filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4));
+}
+
+/* Tablero perforado (pegboard): la superficie donde todo cuelga. */
+@utility tablero {
+  background-image: radial-gradient(circle, var(--color-verde-medio) 0.1875rem, transparent 0.21875rem);
+  background-size: 1.75rem 1.75rem;
+  background-position: 0.875rem 0.875rem;
+}
+
+/* Riel de madera pintada que divide zonas del tablero. */
+@utility riel {
+  height: 0.875rem;
+  background: var(--color-verde-medio);
+  /* Sombra con dispersión negativa: no se derrama por los extremos, así
+     los tramos contiguos se leen como un solo riel. */
+  box-shadow:
+    0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* Estado rotulado sobre la etiqueta (DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL). */
+@utility sello {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Letrero colgado: dos ojillos perforados donde entran las puntas de los ganchos. */
+@utility letrero {
+  -webkit-mask:
+    radial-gradient(circle at 3.34375rem 0.625rem, #0000 0.3125rem, #000 0.34375rem),
+    radial-gradient(circle at calc(100% - 2.90625rem) 0.625rem, #0000 0.3125rem, #000 0.34375rem);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 3.34375rem 0.625rem, #0000 0.3125rem, #000 0.34375rem),
+    radial-gradient(circle at calc(100% - 2.90625rem) 0.625rem, #0000 0.3125rem, #000 0.34375rem);
+  mask-composite: intersect;
 }

@@ -25,3 +25,6 @@ dist-ssr
 
 # Referencia de marca (PDF pesado, se comparte fuera del repo)
 /referencia
+
+# Capturas de revisión de Impeccable (se regeneran)
+/.impeccable/review
