@@ -1,0 +1,65 @@
+/*
+ * source(none): Tailwind no detecta archivos por su cuenta.
+ * Solo escanea lo que se declara con @source, así /referencia,
+ * /docs y .claude quedan fuera del escaneo.
+ */
+@import 'tailwindcss' source(none);
+
+@source './';
+@source '../index.html';
+
+/*
+ * Tokens de ARCHO Inmobiliaria.
+ * Paleta oficial del brandbook (página "Colorimetría") + un derivado documentado.
+ * Detalle y contrastes WCAG en docs/TOKENS.md.
+ */
+@theme {
+  /* Sin paleta por defecto de Tailwind: solo existen los colores de marca. */
+  --color-*: initial;
+
+  /* Oficiales (brandbook) */
+  --color-verde-profundo: #05381e; /* fondo principal */
+  --color-verde-medio: #195c3a; /* fondo alterno */
+  --color-dorado-oscuro: #926e30; /* acento */
+  --color-dorado-claro: #bf9c5a; /* acento claro / texto destacado sobre verde */
+  --color-blanco: #ffffff; /* texto sobre verde (así en todas las aplicaciones) */
+
+  /* Derivado, NO oficial: crema cálido para párrafos largos sobre verde.
+     Baja el brillo del blanco puro sin perder AAA (11.22:1 y 6.78:1). */
+  --color-crema: #f3ecdd;
+
+  /* Tipografía: Poppins para títulos y cuerpo; Playfair para textos destacados. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-verde-profundo font-sans text-blanco antialiased;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-dorado-claro);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
