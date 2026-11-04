@@ -109,7 +109,7 @@ export function Inicio() {
       <section className="luz pt-24 [--luz-x:68%] lg:pt-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16">
           <div>
-            <h2 className="max-w-[16ch] font-display text-[2rem] leading-[1.06] text-balance sm:text-[2.75rem]">
+            <h2 className="max-w-[16ch] font-display text-[2.25rem] leading-[1.04] text-balance sm:text-5xl">
               Construimos espacios que impulsan tu negocio
             </h2>
             <p className="mt-6 max-w-prose text-lg leading-relaxed">

@@ -4,48 +4,290 @@
   "title": "Design System: ARCHO Inmobiliaria",
   "extensions": {
     "colorMeta": {
-      "verde-profundo": { "role": "primary", "displayName": "Verde Profundo de Tablero", "canonical": "#05381E", "tonalRamp": ["#001005", "#042c17", "#1c4a2f", "#3b694c", "#5b8a6b", "#7eab8d", "#aecdb8", "#e7f2ea"] },
-      "verde-medio": { "role": "secondary", "displayName": "Verde Medio de Riel", "canonical": "#195C3A", "tonalRamp": ["#001104", "#002e14", "#014d2c", "#2c6c49", "#4d8d68", "#73ae8a", "#a7d0b5", "#e5f2ea"] },
-      "dorado-oscuro": { "role": "tertiary", "displayName": "Latón en Reposo", "canonical": "#926E30", "tonalRamp": ["#160700", "#381d00", "#593800", "#795614", "#9b7639", "#bb9860", "#d9c099", "#f6ede1"] },
-      "dorado-claro": { "role": "tertiary", "displayName": "Latón Encendido", "canonical": "#BF9C5A", "tonalRamp": ["#160800", "#371e00", "#583900", "#78570c", "#997735", "#b9995d", "#d8c197", "#f5eee0"] },
-      "blanco": { "role": "neutral", "displayName": "Blanco", "canonical": "#FFFFFF", "tonalRamp": ["#0b0b0b", "#242424", "#404040", "#5d5d5d", "#7d7d7d", "#9e9e9e", "#c4c4c4", "#eeeeee"] },
-      "crema": { "role": "neutral", "displayName": "Crema Cálido (derivado, no oficial)", "canonical": "#F3ECDD", "tonalRamp": ["#0d0b06", "#28241a", "#453f33", "#635d50", "#837d6f", "#a49e91", "#c8c4ba", "#f0eeeb"] }
+      "verde-profundo": {
+        "role": "primary",
+        "displayName": "Verde Profundo de Tablero",
+        "canonical": "#05381E",
+        "tonalRamp": [
+          "#001005",
+          "#042c17",
+          "#1c4a2f",
+          "#3b694c",
+          "#5b8a6b",
+          "#7eab8d",
+          "#aecdb8",
+          "#e7f2ea"
+        ]
+      },
+      "verde-medio": {
+        "role": "secondary",
+        "displayName": "Verde Medio de Riel",
+        "canonical": "#195C3A",
+        "tonalRamp": [
+          "#001104",
+          "#002e14",
+          "#014d2c",
+          "#2c6c49",
+          "#4d8d68",
+          "#73ae8a",
+          "#a7d0b5",
+          "#e5f2ea"
+        ]
+      },
+      "dorado-oscuro": {
+        "role": "tertiary",
+        "displayName": "Latón en Reposo",
+        "canonical": "#926E30",
+        "tonalRamp": [
+          "#160700",
+          "#381d00",
+          "#593800",
+          "#795614",
+          "#9b7639",
+          "#bb9860",
+          "#d9c099",
+          "#f6ede1"
+        ]
+      },
+      "dorado-claro": {
+        "role": "tertiary",
+        "displayName": "Latón Encendido",
+        "canonical": "#BF9C5A",
+        "tonalRamp": [
+          "#160800",
+          "#371e00",
+          "#583900",
+          "#78570c",
+          "#997735",
+          "#b9995d",
+          "#d8c197",
+          "#f5eee0"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "crema": {
+        "role": "neutral",
+        "displayName": "Crema Cálido (derivado, no oficial)",
+        "canonical": "#F3ECDD",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28241a",
+          "#453f33",
+          "#635d50",
+          "#837d6f",
+          "#a49e91",
+          "#c8c4ba",
+          "#f0eeeb"
+        ]
+      },
+      "tablero-hueco": {
+        "role": "neutral",
+        "displayName": "Hueco del Tablero (derivado, solo materia)",
+        "canonical": "#01170c",
+        "tonalRamp": [
+          "#01170c",
+          "#03271a",
+          "#0f3d29",
+          "#26573f",
+          "#447559",
+          "#679678",
+          "#9bbfa6",
+          "#dcece1"
+        ]
+      },
+      "tablero-canto": {
+        "role": "neutral",
+        "displayName": "Canto Iluminado (derivado, solo materia)",
+        "canonical": "rgb(46 125 84 / 0.85)",
+        "tonalRamp": [
+          "#00190a",
+          "#0b3520",
+          "#1c5537",
+          "#2e7d54",
+          "#4f9a70",
+          "#76b590",
+          "#a8d2b6",
+          "#e2f2e8"
+        ]
+      },
+      "luz-lampara": {
+        "role": "neutral",
+        "displayName": "Luz de Lámpara (derivado, solo materia)",
+        "canonical": "rgb(70 150 104 / 0.3)",
+        "tonalRamp": [
+          "#001b0b",
+          "#0f3a23",
+          "#22593b",
+          "#357853",
+          "#469668",
+          "#6fb289",
+          "#a3d0b2",
+          "#e0f2e6"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "La pregunta de la etiqueta-buscador. 2.5rem, 3rem desde 640px, 3.5rem desde 1024px." },
-      "headline": { "displayName": "Headline", "purpose": "Frases aprobadas del brandbook que abren cada zona; Playfair 400, ancho 14-16ch." },
-      "title": { "displayName": "Title", "purpose": "Títulos de bloque y de etiquetas CTA." },
-      "title-sm": { "displayName": "Title pequeño", "purpose": "Tipo de inmueble en la ficha del tablero; 1.125rem desde 640px." },
-      "body-lg": { "displayName": "Cuerpo grande", "purpose": "Párrafos de relato, máx. ~65ch." },
-      "body": { "displayName": "Cuerpo", "purpose": "Texto corriente." },
-      "body-sm": { "displayName": "Cuerpo pequeño", "purpose": "Datos de ficha, avisos de muestra, pie." },
-      "campo": { "displayName": "Campo", "purpose": "Valor elegido en los renglones del buscador y botón primario." },
-      "sello": { "displayName": "Sello", "purpose": "Estado rotulado en la etiqueta, mayúsculas." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "La pregunta de la etiqueta-buscador. 2.5rem, 3rem desde 640px, 3.5rem desde 1024px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Frases aprobadas del brandbook que abren cada zona; Playfair 400, ancho 14-16ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de bloque y de etiquetas CTA."
+      },
+      "title-sm": {
+        "displayName": "Title pequeño",
+        "purpose": "Tipo de inmueble en la ficha del tablero; 1.125rem desde 640px."
+      },
+      "body-lg": {
+        "displayName": "Cuerpo grande",
+        "purpose": "Párrafos de relato, máx. ~65ch."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Texto corriente."
+      },
+      "body-sm": {
+        "displayName": "Cuerpo pequeño",
+        "purpose": "Datos de ficha, avisos de muestra, pie."
+      },
+      "campo": {
+        "displayName": "Campo",
+        "purpose": "Valor elegido en los renglones del buscador y botón primario."
+      },
+      "sello": {
+        "displayName": "Sello",
+        "purpose": "Estado rotulado en la etiqueta, mayúsculas."
+      },
+      "display-lg": {
+        "displayName": "Display grande",
+        "purpose": "Paso del Display desde 1024px (3.5rem)."
+      },
+      "sello-muestra": {
+        "displayName": "Sello de muestra",
+        "purpose": "Rótulo \"Foto de muestra\" / \"Muestra\" sobre fotos de stock; un paso bajo el sello."
+      },
+      "nav": {
+        "displayName": "Navegación",
+        "purpose": "Enlaces de la barra de escritorio."
+      },
+      "logotipo": {
+        "displayName": "Logotipo",
+        "purpose": "ARCHO en el logotipo compuesto provisional."
+      },
+      "logotipo-sub": {
+        "displayName": "Logotipo secundario",
+        "purpose": "INMOBILIARIA en el logotipo compuesto provisional."
+      }
     },
     "shadows": [
-      { "name": "colgante", "value": "drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4))", "purpose": "Filtro de toda pieza que cuelga; en un contenedor sin máscara." },
-      { "name": "riel", "value": "0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08)", "purpose": "Riel: dispersión negativa para unir tramos, brillo superior de 1px." }
+      {
+        "name": "colgante",
+        "value": "drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4))",
+        "purpose": "Filtro de toda pieza que cuelga; en un contenedor sin máscara."
+      },
+      {
+        "name": "riel",
+        "value": "0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08)",
+        "purpose": "Riel: dispersión negativa para unir tramos, brillo superior de 1px."
+      },
+      {
+        "name": "tachuela",
+        "value": "drop-shadow(0 3px 2px rgb(1 22 11 / 0.6))",
+        "purpose": "Cabeza de la tachuela que clava una impresión; corta porque está pegada al tablero."
+      }
     ],
     "motion": [
-      { "name": "balanceo", "value": "900ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Péndulo corto desde el gancho: al cambiar el filtro (±1.6°) y en hover de etiquetas-enlace (keyframe 2°, -1.2°, 0.4°)." },
-      { "name": "atenuar", "value": "opacity/filter 500ms ease-out", "purpose": "Llaves que no coinciden: opacidad 35%, saturación 50%." },
-      { "name": "laton", "value": "color 300ms", "purpose": "Latón que se enciende de dorado oscuro a dorado claro." },
-      { "name": "estado", "value": "color/background 200ms", "purpose": "Hover de botones y enlaces." }
+      {
+        "name": "balanceo",
+        "value": "900ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Péndulo corto desde el gancho: al cambiar el filtro (±1.6°) y en hover de etiquetas-enlace (keyframe 2°, -1.2°, 0.4°)."
+      },
+      {
+        "name": "atenuar",
+        "value": "opacity/filter 500ms ease-out",
+        "purpose": "Llaves que no coinciden: opacidad 35%, saturación 50%."
+      },
+      {
+        "name": "laton",
+        "value": "color 300ms",
+        "purpose": "Latón que se enciende de dorado oscuro a dorado claro."
+      },
+      {
+        "name": "estado",
+        "value": "color/background 200ms",
+        "purpose": "Hover de botones y enlaces."
+      }
     ],
     "breakpoints": [
-      { "name": "xs", "value": "360px" },
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ],
     "focus": [
-      { "name": "foco-verde", "value": "outline: 2px solid #BF9C5A; outline-offset: 3px", "purpose": "Foco sobre superficies verdes." },
-      { "name": "foco-crema", "value": "outline-color: #05381E", "purpose": "Foco dentro de superficies crema (.sobre-crema)." }
+      {
+        "name": "foco-verde",
+        "value": "outline: 2px solid #BF9C5A; outline-offset: 3px",
+        "purpose": "Foco sobre superficies verdes."
+      },
+      {
+        "name": "foco-crema",
+        "value": "outline-color: #05381E",
+        "purpose": "Foco dentro de superficies crema (.sobre-crema)."
+      }
     ],
     "references": {
       "contrast": "docs/TOKENS.md",
       "product": "PRODUCT.md"
-    }
+    },
+    "surfaces": [
+      {
+        "name": "tablero",
+        "value": "background-color: #05381E; background-image: radial-gradient(circle at 50% 50%, #01170c 0 0.15rem, transparent 0.18rem), radial-gradient(circle at 50% calc(50% + 1.5px), rgb(46 125 84 / 0.85) 0 0.18rem, transparent 0.21rem); background-size: 1.75rem 1.75rem, 1.75rem 1.75rem; background-position: 0.875rem 0.875rem, 0.875rem 0.875rem; + grano SVG feTurbulence fractalNoise (baseFrequency 0.85, numOctaves 2, blanco al 9% de alfa) en mosaico de 180px",
+        "purpose": "Fondo del body: perforaciones con hueco y canto iluminado, grano de tablero pintado."
+      },
+      {
+        "name": "luz",
+        "value": "::before inset 0, z-index -1: radial-gradient(ellipse var(--luz-w, 55%) 60% at var(--luz-x, 50%) var(--luz-y, 45%), rgb(70 150 104 / 0.3), transparent 70%)",
+        "purpose": "Charco de luz de lámpara por zona, detrás del contenido, contenido dentro de la sección."
+      },
+      {
+        "name": "lamina",
+        "value": "linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 45%, rgb(1 22 11 / 0.08))",
+        "purpose": "Brillo de papel de arriba abajo sobre toda etiqueta."
+      }
+    ]
   },
   "components": [
     {
@@ -54,15 +296,31 @@
       "refersTo": "etiqueta-buscador",
       "description": "Etiqueta crema grande colgada de gancho y aro encendidos; el visitante la llena.",
       "html": "<div class=\"ds-tablero\"><div class=\"ds-riel\"></div><div class=\"ds-colgante-wrap\"><svg class=\"ds-gancho ds-on\" width=\"30\" height=\"42\" viewBox=\"0 0 20 28\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"5.5\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"6\" r=\"1.6\" fill=\"#05381E\"/><path d=\"M10 11v9a3.5 3.5 0 0 0 7 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg><span class=\"ds-aro ds-on\"></span><div class=\"ds-sombra\"><form class=\"ds-etiqueta-grande\" role=\"search\"><h1 class=\"ds-display\">¿Dime qué buscas?</h1><label class=\"ds-renglon\"><span>Busco</span><select class=\"ds-campo\"><option>cualquier inmueble</option><option>casa</option><option>local</option></select></label><label class=\"ds-renglon\"><span>para</span><select class=\"ds-campo\"><option>comprar o rentar</option></select></label><label class=\"ds-renglon\"><span>en</span><input class=\"ds-campo\" placeholder=\"colonia o ciudad\"></label><button class=\"ds-btn-primario\" type=\"button\">Ver propiedades</button></form></div></div></div>",
-      "css": ".ds-tablero { background-color: #05381E; background-image: radial-gradient(circle, #195C3A 0.1875rem, transparent 0.21875rem); background-size: 1.75rem 1.75rem; background-position: 0.875rem 0.875rem; padding-bottom: 2rem; } .ds-riel { height: 0.875rem; background: #195C3A; box-shadow: 0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08); } .ds-colgante-wrap { display: flex; flex-direction: column; align-items: center; margin: -0.875rem auto 0; max-width: 26rem; padding: 0 1.25rem; transform-origin: top center; } .ds-gancho { position: relative; z-index: 2; color: #926E30; } .ds-on { color: #BF9C5A; } .ds-aro { display: block; width: 3.5rem; height: 3.5rem; margin-top: -0.625rem; border: 3px solid currentColor; border-radius: 9999px; } .ds-sombra { position: relative; z-index: 1; width: 100%; margin-top: -1.625rem; filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4)); } .ds-etiqueta-grande { background: #F3ECDD; color: #05381E; font-family: Poppins, ui-sans-serif, system-ui, sans-serif; padding: 3rem 1.5rem 1.5rem; border-radius: 2.5rem 2.5rem 1rem 1rem; -webkit-mask: radial-gradient(circle at 50% 1.25rem, #0000 0.625rem, #000 calc(0.625rem + 0.5px)); mask: radial-gradient(circle at 50% 1.25rem, #0000 0.625rem, #000 calc(0.625rem + 0.5px)); } .ds-display { margin: 0 0 1.25rem; font-family: 'Playfair Display', ui-serif, Georgia, serif; font-size: 2.5rem; line-height: 1.05; font-weight: 700; color: #05381E; text-wrap: balance; } .ds-renglon { display: flex; align-items: flex-end; gap: 0.75rem; margin-top: 0.75rem; font-size: 1.0625rem; } .ds-renglon > span { width: 3rem; flex-shrink: 0; padding-bottom: 0.75rem; } .ds-campo { flex: 1; min-height: 3rem; appearance: none; border: 0; border-bottom: 2px solid #05381E; border-radius: 0; background: transparent; padding: 0.5rem 1.5rem 0.5rem 0; font: 700 1.0625rem Poppins, sans-serif; color: #05381E; } .ds-campo::placeholder { font-weight: 400; color: #195C3A; } .ds-campo:focus-visible, .ds-btn-primario:focus-visible { outline: 2px solid #05381E; outline-offset: 2px; } .ds-btn-primario { margin-top: 1.75rem; width: 100%; min-height: 3.25rem; border: 0; border-radius: 9999px; background: #05381E; color: #FFFFFF; font: 700 1.0625rem Poppins, sans-serif; padding: 0 1.5rem; transition: background-color 200ms; cursor: pointer; } .ds-btn-primario:hover { background: #195C3A; } .ds-btn-primario:active { transform: scale(0.99); }"
+      "css": ".ds-tablero { background-color: #05381E; background-image: radial-gradient(circle at 50% 50%, #01170c 0 0.15rem, transparent 0.18rem), radial-gradient(circle at 50% calc(50% + 1.5px), rgb(46 125 84 / 0.85) 0 0.18rem, transparent 0.21rem); background-size: 1.75rem 1.75rem, 1.75rem 1.75rem; background-position: 0.875rem 0.875rem, 0.875rem 0.875rem; padding-bottom: 2rem; } .ds-riel { height: 0.875rem; background: #195C3A; box-shadow: 0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08); } .ds-colgante-wrap { display: flex; flex-direction: column; align-items: center; margin: -0.875rem auto 0; max-width: 26rem; padding: 0 1.25rem; transform-origin: top center; } .ds-gancho { position: relative; z-index: 2; color: #926E30; } .ds-on { color: #BF9C5A; } .ds-aro { display: block; width: 3.5rem; height: 3.5rem; margin-top: -0.625rem; border: 3px solid currentColor; border-radius: 9999px; } .ds-sombra { position: relative; z-index: 1; width: 100%; margin-top: -1.625rem; filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4)); } .ds-etiqueta-grande { background: #F3ECDD; color: #05381E; font-family: Poppins, ui-sans-serif, system-ui, sans-serif; padding: 3rem 1.5rem 1.5rem; border-radius: 2.5rem 2.5rem 1rem 1rem; -webkit-mask: radial-gradient(circle at 50% 1.25rem, #0000 0.625rem, #000 calc(0.625rem + 0.5px)); mask: radial-gradient(circle at 50% 1.25rem, #0000 0.625rem, #000 calc(0.625rem + 0.5px)); background-image: linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 45%, rgb(1 22 11 / 0.08)); } .ds-display { margin: 0 0 1.25rem; font-family: 'Playfair Display', ui-serif, Georgia, serif; font-size: 2.5rem; line-height: 1.05; font-weight: 700; color: #05381E; text-wrap: balance; } .ds-renglon { display: flex; align-items: flex-end; gap: 0.75rem; margin-top: 0.75rem; font-size: 1.0625rem; } .ds-renglon > span { width: 3rem; flex-shrink: 0; padding-bottom: 0.75rem; } .ds-campo { flex: 1; min-height: 3rem; appearance: none; border: 0; border-bottom: 2px solid #05381E; border-radius: 0; background: transparent; padding: 0.5rem 1.5rem 0.5rem 0; font: 700 1.0625rem Poppins, sans-serif; color: #05381E; } .ds-campo::placeholder { font-weight: 400; color: #195C3A; } .ds-campo:focus-visible, .ds-btn-primario:focus-visible { outline: 2px solid #05381E; outline-offset: 2px; } .ds-btn-primario { margin-top: 1.75rem; width: 100%; min-height: 3.25rem; border: 0; border-radius: 9999px; background: #05381E; color: #FFFFFF; font: 700 1.0625rem Poppins, sans-serif; padding: 0 1.5rem; transition: background-color 200ms; cursor: pointer; } .ds-btn-primario:hover { background: #195C3A; } .ds-btn-primario:active { transform: scale(0.99); }"
     },
     {
       "name": "Llave del tablero",
       "kind": "card",
       "refersTo": "etiqueta-llave",
-      "description": "Una propiedad: llave en su aro y etiqueta verde medio con ojal lateral y sello de estado.",
-      "html": "<div class=\"ds-tablero-b\"><div class=\"ds-llave-wrap\"><div class=\"ds-riel-b\"></div><svg class=\"ds-gancho-b\" width=\"20\" height=\"28\" viewBox=\"0 0 20 28\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"5.5\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"6\" r=\"1.6\" fill=\"#05381E\"/><path d=\"M10 11v9a3.5 3.5 0 0 0 7 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg><div class=\"ds-giro\"><span class=\"ds-aro-b\"></span><svg class=\"ds-llave\" viewBox=\"0 0 40 96\" aria-hidden=\"true\"><path fill=\"currentColor\" stroke=\"#05381E\" stroke-width=\"2.5\" paint-order=\"stroke\" fill-rule=\"evenodd\" d=\"M20 3a13 13 0 1 1 0 26a13 13 0 1 1 0-26zm0 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM16.5 29h7v61h-7zM23.5 66h8v5h-4v4h4v5h-8zM23.5 84h6v6h-6z\"/></svg><div class=\"ds-sombra-b\"><article class=\"ds-etiqueta\"><h3>Casa</h3><p>En venta</p><p>Zona por publicar</p><p class=\"ds-pie\"><span class=\"ds-sello\">Provisional</span></p></article></div></div></div></div>",
-      "css": ".ds-tablero-b { background: #05381E; padding: 0 1.5rem 2rem; } .ds-llave-wrap { position: relative; width: 11rem; display: flex; flex-direction: column; align-items: flex-start; } .ds-riel-b { position: absolute; top: 0; left: -0.8125rem; right: -0.8125rem; height: 0.875rem; background: #195C3A; box-shadow: 0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08); } .ds-gancho-b { position: relative; z-index: 3; margin-left: calc(1.5rem - 10px); color: #926E30; transition: color 300ms; } .ds-giro { position: relative; width: 100%; display: flex; flex-direction: column; align-items: flex-start; rotate: -1.4deg; transform-origin: 1.5rem 0; } .ds-aro-b { display: block; width: 3rem; height: 3rem; margin: -0.625rem 0 0 calc(1.5rem - 24px); border: 3px solid #926E30; border-radius: 9999px; transition: border-color 300ms; } .ds-llave { position: absolute; top: 0.1875rem; left: calc(1.5rem - 2.25rem); z-index: 2; height: 4rem; width: 1.6875rem; rotate: 14deg; transform-origin: 50% 16%; color: #926E30; transition: color 300ms; } .ds-llave-wrap:hover .ds-gancho-b, .ds-llave-wrap:hover .ds-llave { color: #BF9C5A; } .ds-llave-wrap:hover .ds-aro-b { border-color: #BF9C5A; } .ds-sombra-b { position: relative; z-index: 1; width: 100%; margin-top: -1.125rem; filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4)); } .ds-etiqueta { display: flex; flex-direction: column; min-height: 11rem; background: #195C3A; color: #F3ECDD; font-family: Poppins, sans-serif; padding: 2.5rem 0.875rem 1rem; border-radius: 1.75rem 1.75rem 0.625rem 0.625rem; -webkit-mask: radial-gradient(circle at 1.5rem 0.875rem, #0000 0.4375rem, #000 calc(0.4375rem + 0.5px)); mask: radial-gradient(circle at 1.5rem 0.875rem, #0000 0.4375rem, #000 calc(0.4375rem + 0.5px)); } .ds-etiqueta h3 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 700; color: #FFFFFF; } .ds-etiqueta p { margin: 0.25rem 0 0; font-size: 0.875rem; } .ds-etiqueta .ds-pie { margin-top: auto; padding-top: 1rem; } .ds-sello { display: inline-block; border: 1px solid currentColor; border-radius: 0.25rem; padding: 0.125rem 0.4rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }"
+      "description": "Una propiedad: llave en su aro y etiqueta verde medio con lámina, ventana de foto (rotulada si es de muestra), ojal lateral y sello de estado.",
+      "html": "<div class=\"ds-tablero-b\"><div class=\"ds-llave-wrap\"><div class=\"ds-riel-b\"></div><svg class=\"ds-gancho-b\" width=\"20\" height=\"28\" viewBox=\"0 0 20 28\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"5.5\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"6\" r=\"1.6\" fill=\"#05381E\"/><path d=\"M10 11v9a3.5 3.5 0 0 0 7 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg><div class=\"ds-giro\"><span class=\"ds-aro-b\"></span><svg class=\"ds-llave\" viewBox=\"0 0 40 96\" aria-hidden=\"true\"><path fill=\"currentColor\" stroke=\"#05381E\" stroke-width=\"2.5\" paint-order=\"stroke\" fill-rule=\"evenodd\" d=\"M20 3a13 13 0 1 1 0 26a13 13 0 1 1 0-26zm0 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM16.5 29h7v61h-7zM23.5 66h8v5h-4v4h4v5h-8zM23.5 84h6v6h-6z\"/></svg><div class=\"ds-sombra-b\"><article class=\"ds-etiqueta\"><div class=\"ds-ventana\"><span class=\"ds-muestra\" title=\"Foto de muestra\">Muestra</span></div><div class=\"ds-texto\"><h3>Casa</h3><p>En venta</p><p>Zona por publicar</p><p class=\"ds-pie\"><span class=\"ds-sello\">Provisional</span></p></div></article></div></div></div></div>",
+      "css": ".ds-tablero-b { background-color: #05381E; background-image: radial-gradient(circle at 50% 50%, #01170c 0 0.15rem, transparent 0.18rem), radial-gradient(circle at 50% calc(50% + 1.5px), rgb(46 125 84 / 0.85) 0 0.18rem, transparent 0.21rem); background-size: 1.75rem 1.75rem, 1.75rem 1.75rem; background-position: 0.875rem 0.875rem, 0.875rem 0.875rem; padding: 0 1.5rem 2rem; } .ds-llave-wrap { position: relative; width: 11rem; display: flex; flex-direction: column; align-items: flex-start; } .ds-riel-b { position: absolute; top: 0; left: -0.8125rem; right: -0.8125rem; height: 0.875rem; background: #195C3A; box-shadow: 0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08); } .ds-gancho-b { position: relative; z-index: 3; margin-left: calc(1.5rem - 10px); color: #926E30; transition: color 300ms; } .ds-giro { position: relative; width: 100%; display: flex; flex-direction: column; align-items: flex-start; rotate: -1.4deg; transform-origin: 1.5rem 0; } .ds-aro-b { display: block; width: 3rem; height: 3rem; margin: -0.625rem 0 0 calc(1.5rem - 24px); border: 3px solid #926E30; border-radius: 9999px; transition: border-color 300ms; } .ds-llave { position: absolute; top: 0.1875rem; left: calc(1.5rem - 2.25rem); z-index: 2; height: 4rem; width: 1.6875rem; rotate: 14deg; transform-origin: 50% 16%; color: #926E30; transition: color 300ms; } .ds-llave-wrap:hover .ds-gancho-b, .ds-llave-wrap:hover .ds-llave { color: #BF9C5A; } .ds-llave-wrap:hover .ds-aro-b { border-color: #BF9C5A; } .ds-sombra-b { position: relative; z-index: 1; width: 100%; margin-top: -1.125rem; filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4)); } .ds-etiqueta { display: flex; flex-direction: column; min-height: 11rem; background: #195C3A; color: #F3ECDD; font-family: Poppins, sans-serif; padding: 2.25rem 0.625rem 1rem; border-radius: 1.75rem 1.75rem 0.625rem 0.625rem; background-image: linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 45%, rgb(1 22 11 / 0.08)); -webkit-mask: radial-gradient(circle at 1.5rem 0.875rem, #0000 0.4375rem, #000 calc(0.4375rem + 0.5px)); mask: radial-gradient(circle at 1.5rem 0.875rem, #0000 0.4375rem, #000 calc(0.4375rem + 0.5px)); } .ds-etiqueta h3 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 700; color: #FFFFFF; } .ds-etiqueta p { margin: 0.25rem 0 0; font-size: 0.875rem; } .ds-etiqueta .ds-pie { margin-top: auto; padding-top: 1rem; } .ds-sello { display: inline-block; border: 1px solid currentColor; border-radius: 0.25rem; padding: 0.125rem 0.4rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; } .ds-ventana { position: relative; margin-bottom: 0.75rem; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.875rem; background: linear-gradient(160deg, #7eab8d, #3b694c 55%, #1c4a2f); } .ds-texto { display: flex; flex: 1; flex-direction: column; padding: 0 0.25rem; } .ds-muestra { position: absolute; bottom: 0.5rem; left: 0.5rem; display: inline-block; border-radius: 0.25rem; padding: 0.125rem 0.4rem; background: rgb(5 56 30 / 0.85); color: #F3ECDD; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }"
+    },
+    {
+      "name": "Impresión clavada",
+      "kind": "custom",
+      "refersTo": "impresion",
+      "description": "Fotografía impresa con borde crema, clavada al tablero con tachuela de latón y girada levemente; rotulada si es de muestra.",
+      "html": "<div class=\"ds-tablero-i\"><figure class=\"ds-impresion\"><svg class=\"ds-tachuela\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" fill=\"#926E30\"/><circle cx=\"8\" cy=\"7.5\" r=\"3\" fill=\"rgb(255 255 255 / 0.28)\"/></svg><div class=\"ds-papel-i\"><div class=\"ds-foto-i\"><span class=\"ds-muestra-i\">Foto de muestra</span></div></div></figure></div>",
+      "css": ".ds-tablero-i { background-color: #05381E; background-image: radial-gradient(circle at 50% 50%, #01170c 0 0.15rem, transparent 0.18rem), radial-gradient(circle at 50% calc(50% + 1.5px), rgb(46 125 84 / 0.85) 0 0.18rem, transparent 0.21rem); background-size: 1.75rem 1.75rem, 1.75rem 1.75rem; background-position: 0.875rem 0.875rem, 0.875rem 0.875rem; padding: 2.5rem 2rem; } .ds-impresion { position: relative; margin: 0; max-width: 18rem; rotate: 2deg; filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4)); } .ds-tachuela { position: absolute; top: -0.625rem; left: 50%; z-index: 1; width: 1.25rem; height: 1.25rem; transform: translateX(-50%); filter: drop-shadow(0 3px 2px rgb(1 22 11 / 0.6)); } .ds-papel-i { border-radius: 0.25rem; background: #F3ECDD; padding: 0.5rem; } .ds-foto-i { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: linear-gradient(160deg, #a7d0b5, #4d8d68 50%, #195C3A); } .ds-muestra-i { position: absolute; bottom: 0.5rem; left: 0.5rem; display: inline-block; border-radius: 0.25rem; padding: 0.125rem 0.4rem; background: rgb(5 56 30 / 0.85); color: #F3ECDD; font: 700 0.625rem/1.4 Poppins, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Rótulo de muestra",
+      "kind": "chip",
+      "refersTo": "rotulo-muestra",
+      "description": "Rótulo sobre toda foto de stock provisional: \"Foto de muestra\" en impresiones, \"Muestra\" en la etiqueta.",
+      "html": "<div class=\"ds-fila-m\"><span class=\"ds-rotulo\">Foto de muestra</span><span class=\"ds-rotulo\" title=\"Foto de muestra\">Muestra</span></div>",
+      "css": ".ds-fila-m { display: flex; gap: 0.5rem; padding: 1rem; background: linear-gradient(160deg, #a7d0b5, #4d8d68); } .ds-rotulo { display: inline-block; border-radius: 0.25rem; padding: 0.125rem 0.4rem; background: rgb(5 56 30 / 0.85); color: #F3ECDD; font: 700 0.625rem/1.4 Poppins, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }"
     },
     {
       "name": "Botón primario",
@@ -115,24 +373,67 @@
   ],
   "narrative": {
     "northStar": "El tablero de llaves",
-    "overview": "El sitio es el tablero de llaves de una oficina inmobiliaria. Toda la página es una sola superficie perforada en verde profundo, dividida en zonas por rieles de madera pintada en verde medio. De esos rieles cuelgan ganchos de latón, de los ganchos cuelgan aros, y de los aros cuelgan etiquetas de llavero. Cada propiedad es una llave con su etiqueta; buscar es llenar tu propia etiqueta crema; las llamadas a la acción también son etiquetas que cuelgan. El acceso es literal: nada de foto de fachada a sangre con buscador encima ni rejilla de tarjetas.\n\nUna sola forma, la etiqueta (esquinas superiores muy redondeadas, inferiores apenas, y un ojal perforado de verdad por el que se ve el tablero), se repite a todas las escalas: buscador, ficha de propiedad, CTA de cierre. El latón en reposo es dorado oscuro; se enciende a dorado claro solo cuando es la señal activa. Los estados se rotulan sobre la etiqueta misma (DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL), nunca como avisos sueltos. Lo provisional se ve provisional.\n\nLa densidad es de móvil primero (375px): una columna, márgenes de 20px, áreas táctiles de 44px. El movimiento es físico y corto: una etiqueta que se toca se balancea desde su gancho y vuelve al reposo; las etiquetas del tablero nunca cuelgan perfectamente rectas.",
+    "overview": "El sitio es el tablero de llaves de una oficina inmobiliaria. Toda la página es una sola superficie perforada en verde profundo, con hoyos de verdad y el grano de un tablero pintado, dividida en zonas por rieles de madera pintada en verde medio; cada zona recibe su propio charco de luz de lámpara. De esos rieles cuelgan ganchos de latón, de los ganchos cuelgan aros, y de los aros cuelgan etiquetas de llavero. Cada propiedad es una llave con su etiqueta; buscar es llenar tu propia etiqueta crema; las llamadas a la acción también son etiquetas que cuelgan. El acceso es literal: nada de foto de fachada a sangre con buscador encima ni rejilla de tarjetas. La fotografía entra como objeto del tablero: una impresión con borde crema clavada con tachuela de latón, o una ventana en la etiqueta de la llave.\n\nUna sola forma, la etiqueta (esquinas superiores muy redondeadas, inferiores apenas, y un ojal perforado de verdad por el que se ve el tablero), se repite a todas las escalas: buscador, ficha de propiedad, CTA de cierre. El latón en reposo es dorado oscuro; se enciende a dorado claro solo cuando es la señal activa. Los estados se rotulan sobre la etiqueta misma (DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL), nunca como avisos sueltos. Lo provisional se ve provisional: toda foto de stock lleva el rótulo \"Foto de muestra\" (o \"Muestra\" en la etiqueta) y el crédito en el pie, hasta que lleguen las fotos del cliente.\n\nLa densidad es de móvil primero (375px): una columna, márgenes de 20px, áreas táctiles de 44px. El movimiento es físico y corto: una etiqueta que se toca se balancea desde su gancho y vuelve al reposo; las etiquetas del tablero nunca cuelgan perfectamente rectas.",
     "keyCharacteristics": [
-      "Una sola superficie: el tablero perforado; las secciones son zonas del mismo tablero separadas por rieles, no cajas apiladas.",
+      "Una sola superficie: el tablero perforado es el fondo de toda la página; las secciones son zonas del mismo tablero separadas por rieles y bañadas por su propia luz, no cajas apiladas.",
       "Una sola forma: la etiqueta de llavero con ojal perforado, en dos escalas.",
       "Jerarquía colgante: riel → gancho → aro → etiqueta, siempre en ese orden.",
       "Latón con dos estados: dorado oscuro en reposo, dorado claro como señal activa.",
       "Estados rotulados sobre el objeto con el sello.",
+      "Fotografía como objeto físico: impresión clavada o ventana en la etiqueta, nunca a sangre; la de muestra siempre rotulada.",
       "Paleta, tipografías y logo del brandbook, fijos."
     ],
     "rules": [
-      { "name": "The Latón Encendido Rule", "body": "El dorado claro significa \"esto es lo activo\": coincide, está enfocado, está bajo el puntero, es la acción principal. Si un dorado claro no responde a ninguna de esas preguntas, sobra.", "section": "colors" },
-      { "name": "The Dos Verdes No Hablan Rule", "body": "Verde medio sobre verde profundo nunca comunica estado (1.66:1). Indicadores, subrayados activos y foco van en dorado claro.", "section": "colors" },
-      { "name": "The Foco Según Papel Rule", "body": "Sobre verde, el anillo de foco es dorado claro (2px, separación 3px). Dentro de una superficie crema (`sobre-crema`) el dorado claro no llega a 3:1 y el anillo pasa a verde profundo; el cursor de escritura también.", "section": "colors" },
-      { "name": "The Dos o Tres Líneas Rule", "body": "Playfair solo en destacados. Si el texto pasa de dos o tres líneas, va en Poppins.", "section": "typography" },
-      { "name": "The Dos Pesos Rule", "body": "Solo 400 y 700. Otro peso o una itálica exigen cargarlo primero en `index.html`; no se sintetizan.", "section": "typography" },
-      { "name": "The Cuelga o Es Tablero Rule", "body": "Solo proyecta sombra lo que cuelga de un gancho o el riel mismo. Un bloque que no cuelga es tablero y queda plano.", "section": "elevation" },
-      { "name": "The Orden de Capas Rule", "body": "Gancho delante de todo; aro detrás de la etiqueta, asomando por el ojal; llave entre aro y etiqueta, cayendo por fuera del hombro.", "section": "elevation" },
-      { "name": "The Ojal Verdadero Rule", "body": "El ojal es un agujero, no un círculo pintado: se ve el tablero (y sus perforaciones) a través de él.", "section": "shapes" }
+      {
+        "name": "The Latón Encendido Rule",
+        "body": "El dorado claro significa \"esto es lo activo\": coincide, está enfocado, está bajo el puntero, es la acción principal. Si un dorado claro no responde a ninguna de esas preguntas, sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dos Verdes No Hablan Rule",
+        "body": "Verde medio sobre verde profundo nunca comunica estado (1.66:1). Indicadores, subrayados activos y foco van en dorado claro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Materia No Habla Rule",
+        "body": "Hueco, canto y luz de lámpara son materia del tablero: nunca texto, borde, fondo de pieza ni indicador de estado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Foco Según Papel Rule",
+        "body": "Sobre verde, el anillo de foco es dorado claro (2px, separación 3px). Dentro de una superficie crema (`sobre-crema`) el dorado claro no llega a 3:1 y el anillo pasa a verde profundo; el cursor de escritura también.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dos o Tres Líneas Rule",
+        "body": "Playfair solo en destacados. Si el texto pasa de dos o tres líneas, va en Poppins.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dos Pesos Rule",
+        "body": "Solo 400 y 700. Otro peso o una itálica exigen cargarlo primero en `index.html`; no se sintetizan.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cuelga o Es Tablero Rule",
+        "body": "Solo proyecta sombra lo que cuelga de un gancho, lo que está clavado con tachuela, o el riel mismo. Un bloque que no cuelga ni está clavado es tablero y queda sin sombra.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Luz Contenida Rule",
+        "body": "La luz de lámpara va detrás del contenido y se apaga antes del borde de su zona; nunca dibuja un rectángulo ni marca dónde empieza una sección.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Orden de Capas Rule",
+        "body": "Gancho delante de todo; aro detrás de la etiqueta, asomando por el ojal; llave entre aro y etiqueta, cayendo por fuera del hombro.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ojal Verdadero Rule",
+        "body": "El ojal es un agujero, no un círculo pintado: se ve el tablero (y sus perforaciones) a través de él.",
+        "section": "shapes"
+      }
     ],
     "dos": [
       "Do colgar cada pieza en el orden riel → gancho → aro → etiqueta, con la sombra de colgante en el contenedor sin máscara.",
@@ -142,13 +443,18 @@
       "Do darle a cada etiqueta del tablero una inclinación de reposo distinta entre −1.5° y +1.5°.",
       "Do usar crema para cuerpo y blanco para títulos y navegación; sobre verde medio el texto normal va en blanco o crema.",
       "Do pasar el foco a verde profundo dentro de superficies crema.",
-      "Do respetar `prefers-reduced-motion`: sin balanceo ni transiciones largas."
+      "Do respetar `prefers-reduced-motion`: sin balanceo ni transiciones largas.",
+      "Do traer fotografía como impresión clavada con tachuela o como ventana en la etiqueta de la llave.",
+      "Do rotular toda foto de stock (\"Foto de muestra\" / \"Muestra\") y acreditarla en el pie hasta reemplazarla por la del cliente.",
+      "Do darle a cada zona su luz de lámpara detrás del contenido, colocada hacia la pieza principal de la zona."
     ],
     "donts": [
       "Don't usar verde medio sobre verde profundo como borde, indicador o estado.",
       "Don't usar dorado oscuro como texto, ni dorado claro como texto normal sobre verde medio.",
       "Don't pintar el ojal: es un agujero recortado con máscara.",
       "Don't apilar secciones como cajas con fondo propio; cada zona es parte del mismo tablero, delimitada por rieles.",
+      "Don't poner fotografía a sangre ni como fondo de una zona.",
+      "Don't usar hueco, canto o luz de lámpara fuera del tablero y su luz.",
       "Don't usar Playfair en textos de más de dos o tres líneas, ni pesos distintos de 400 y 700.",
       "Don't escribir precios, metros ni ubicaciones en las etiquetas mientras los datos sean de muestra.",
       "Don't alterar, recolorear ni vectorizar el logo; el logotipo compuesto es provisional."
