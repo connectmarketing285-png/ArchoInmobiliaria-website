@@ -12,11 +12,15 @@ Implementación: bloque `@theme` en `src/index.css`. Tailwind arranca **sin** su
 | `dorado-oscuro` | `#926E30` | Oficial | Acento (planos, botones con texto blanco) |
 | `dorado-claro` | `#BF9C5A` | Oficial | Acento claro, texto destacado sobre verde profundo, foco |
 | `blanco` | `#FFFFFF` | Oficial (uso en aplicaciones) | Texto sobre verde |
-| `crema` | `#F3ECDD` | **Derivado, no oficial** | Párrafos largos sobre verde |
+| `crema` | `#F3ECDD` | **Derivado, no oficial** (aprobado) | Color por defecto del cuerpo de texto sobre verde |
 
 ### Sobre `crema` (derivado)
 
-El brandbook no define un color de texto claro; en todas sus aplicaciones el texto sobre verde es blanco puro. `crema` se propone para cuerpo de texto largo (descripciones de propiedades): el blanco puro sobre un verde tan oscuro (13.2:1) tiende a "vibrar" en lectura larga, y un blanco cálido lo suaviza sin bajar de AAA. Es un tono neutro cálido, alineado con los dorados. No se usa en logo ni piezas de marca. Si la diseñadora no lo aprueba, se reemplaza por `blanco` sin otros cambios.
+El brandbook no define un color de texto claro; en todas sus aplicaciones el texto sobre verde es blanco puro. `crema` es el color del cuerpo de texto (descripciones de propiedades, párrafos, pie): el blanco puro sobre un verde tan oscuro (13.2:1) tiende a "vibrar" en lectura larga, y un blanco cálido lo suaviza sin bajar de AAA. Es un tono neutro cálido, alineado con los dorados. No se usa en logo ni piezas de marca.
+
+**Estado:** aprobado por el cliente el 2026-11-04 como derivado para el cuerpo. Sigue sin ser color oficial del brandbook; conviene avisar a la diseñadora.
+
+**Aplicación:** `body` usa `crema` por defecto; `h1`–`h6` y la navegación usan `blanco`. Volver a blanco puro es cambiar una clase en `src/index.css`.
 
 ## Contraste WCAG 2.x
 

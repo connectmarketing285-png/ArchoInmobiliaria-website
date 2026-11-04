@@ -3,7 +3,7 @@ export function Propiedades() {
   return (
     <section>
       <h1 className="text-3xl font-bold">Propiedades</h1>
-      <p className="mt-4 max-w-prose text-crema">Contenido provisional. Pendiente de definir.</p>
+      <p className="mt-4 max-w-prose">Contenido provisional. Pendiente de definir.</p>
     </section>
   )
 }

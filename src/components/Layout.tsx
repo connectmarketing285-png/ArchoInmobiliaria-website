@@ -13,7 +13,7 @@ export function Layout() {
   return (
     <>
       <header className="border-b border-verde-medio">
-        <nav aria-label="Principal" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-5">
+        <nav aria-label="Principal" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-5 text-blanco">
           <NavLink to="/" className="flex min-h-11 items-center font-bold">
             ARCHO Inmobiliaria
           </NavLink>
@@ -39,7 +39,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-verde-medio">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-crema">
+        <p className="mx-auto max-w-6xl px-5 py-6 text-sm">
           © {anio} ARCHO Inmobiliaria
         </p>
       </footer>

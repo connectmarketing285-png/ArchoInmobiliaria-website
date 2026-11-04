@@ -24,7 +24,8 @@
   --color-dorado-claro: #bf9c5a; /* acento claro / texto destacado sobre verde */
   --color-blanco: #ffffff; /* texto sobre verde (así en todas las aplicaciones) */
 
-  /* Derivado, NO oficial: crema cálido para párrafos largos sobre verde.
+  /* Derivado, NO oficial (aprobado 2026-11-04 como color de cuerpo):
+     crema cálido para párrafos sobre verde. Títulos y navegación en blanco.
      Baja el brillo del blanco puro sin perder AAA (11.22:1 y 6.78:1). */
   --color-crema: #f3ecdd;
 
@@ -43,8 +44,17 @@
   }
 
   body {
-    @apply bg-verde-profundo font-sans text-blanco antialiased;
+    @apply bg-verde-profundo font-sans text-crema antialiased;
     min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-blanco;
   }
 
   :focus-visible {
