@@ -137,7 +137,9 @@ export function Layout() {
               </li>
             ))}
           </ul>
-          <p className="text-sm md:col-span-2">© {anio} ARCHO Inmobiliaria</p>
+          <p className="text-sm md:col-span-2">
+            © {anio} ARCHO Inmobiliaria · Las fotografías son de muestra (Unsplash) mientras llegan las del catálogo.
+          </p>
         </div>
       </footer>
 

@@ -131,3 +131,59 @@ export function Flecha() {
     </svg>
   )
 }
+
+/** Tachuela de latón: clava una impresión al tablero. */
+function Tachuela() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="absolute -top-2.5 left-1/2 z-10 size-5 -translate-x-1/2 drop-shadow-[0_3px_2px_rgb(1_22_11/0.6)]">
+      <circle cx="10" cy="10" r="8" fill="var(--color-dorado-oscuro)" />
+      <circle cx="8" cy="7.5" r="3" fill="rgb(255 255 255 / 0.28)" />
+    </svg>
+  )
+}
+
+/**
+ * Impresión fotográfica clavada al tablero con una tachuela.
+ * Si la foto es de muestra, lo dice sobre la propia impresión.
+ */
+export function Impresion({
+  src,
+  alt,
+  muestra = true,
+  giro = 0,
+  proporcion = 'aspect-[4/3]',
+  className = '',
+  sizes = '(min-width: 1024px) 40vw, 90vw',
+}: {
+  src: string
+  alt: string
+  muestra?: boolean
+  giro?: number
+  proporcion?: string
+  className?: string
+  sizes?: string
+}) {
+  return (
+    <figure style={giro ? { rotate: `${giro}deg` } : undefined} className={`colgante relative ${className}`}>
+      <Tachuela />
+      <div className="rounded-sm bg-crema p-2 pb-2 sm:p-2.5">
+        <div className={`relative overflow-hidden rounded-[2px] bg-verde-medio ${proporcion}`}>
+          <img src={src} alt={alt} sizes={sizes} loading="lazy" decoding="async" className="size-full object-cover" />
+          {muestra && <FotoMuestra />}
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+/** Rótulo sobre cualquier foto de stock provisional. */
+export function FotoMuestra({ corto = false }: { corto?: boolean }) {
+  return (
+    <span
+      title={corto ? 'Foto de muestra' : undefined}
+      className="sello absolute bottom-2 left-2 border-0 bg-verde-profundo/85 text-[0.625rem] text-crema"
+    >
+      {corto ? 'Muestra' : 'Foto de muestra'}
+    </span>
+  )
+}

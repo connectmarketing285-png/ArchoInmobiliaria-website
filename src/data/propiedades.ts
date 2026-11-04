@@ -21,7 +21,26 @@ export interface Propiedad {
   estado: Estado
   /** Zona tal como la dé el cliente. `null` mientras no exista. */
   zona: string | null
+  /** Foto principal. `muestra: true` = foto de stock provisional, se rotula como tal. */
+  foto: Foto | null
 }
+
+export interface Foto {
+  src: string
+  alt: string
+  muestra: boolean
+}
+
+/*
+ * Fotos de MUESTRA (Unsplash, licencia Unsplash) solo para previsualizar
+ * cómo se verá el sitio con fotografía real. Se reemplazan por las fotos
+ * del cliente; mientras tanto se rotulan "Foto de muestra" en pantalla.
+ */
+export function unsplash(id: string, ancho = 800) {
+  return `https://images.unsplash.com/photo-${id}?w=${ancho}&q=70&auto=format&fit=crop`
+}
+
+const muestra = (id: string, alt: string): Foto => ({ src: unsplash(id), alt, muestra: true })
 
 export const TIPOS: Record<Tipo, string> = {
   casa: 'Casa',
@@ -43,12 +62,12 @@ export const ESTADOS: Record<Estado, string> = {
 }
 
 const muestras: Propiedad[] = [
-  { id: 'muestra-01', tipo: 'casa', operacion: 'venta', estado: 'provisional', zona: null },
-  { id: 'muestra-02', tipo: 'local', operacion: 'renta', estado: 'provisional', zona: null },
-  { id: 'muestra-03', tipo: 'departamento', operacion: 'renta', estado: 'provisional', zona: null },
-  { id: 'muestra-04', tipo: 'casa', operacion: 'renta', estado: 'provisional', zona: null },
-  { id: 'muestra-05', tipo: 'terreno', operacion: 'venta', estado: 'provisional', zona: null },
-  { id: 'muestra-06', tipo: 'local', operacion: 'venta', estado: 'provisional', zona: null },
+  { id: 'muestra-01', tipo: 'casa', operacion: 'venta', estado: 'provisional', zona: null, foto: muestra('1706931176451-ff99d4357d2e', 'Fachada blanca de una casa con un árbol al frente') },
+  { id: 'muestra-02', tipo: 'local', operacion: 'renta', estado: 'provisional', zona: null, foto: muestra('1780082723034-91b5dcdf4fca', 'Local comercial con aparador y cortina metálica') },
+  { id: 'muestra-03', tipo: 'departamento', operacion: 'renta', estado: 'provisional', zona: null, foto: muestra('1759299595849-65b100d6375f', 'Edificio de departamentos con balcones de madera') },
+  { id: 'muestra-04', tipo: 'casa', operacion: 'renta', estado: 'provisional', zona: null, foto: muestra('1691819989685-ea30761390bf', 'Casa con cactus en el jardín frontal') },
+  { id: 'muestra-05', tipo: 'terreno', operacion: 'venta', estado: 'provisional', zona: null, foto: muestra('1777268209440-296c2bb6facf', 'Vista aérea de un terreno baldío con árboles junto a una calle') },
+  { id: 'muestra-06', tipo: 'local', operacion: 'venta', estado: 'provisional', zona: null, foto: muestra('1778996369835-4371a9d503ca', 'Edificio comercial con fachada de vidrio y madera') },
 ]
 
 export function obtenerPropiedades(): Propiedad[] {

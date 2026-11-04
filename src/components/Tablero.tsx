@@ -1,5 +1,5 @@
 import { ESTADOS, OPERACIONES, TIPOS, type Propiedad } from '../data/propiedades'
-import { Colgante } from './Piezas'
+import { Colgante, FotoMuestra } from './Piezas'
 
 /** Una propiedad = una llave colgada con su etiqueta. */
 // Reposo natural de cada etiqueta: nadie cuelga llaves perfectamente rectas.
@@ -19,13 +19,26 @@ function LlaveDelTablero({ p, i, coincide }: { p: Propiedad; i: number; coincide
         ojalX="1.5rem"
         inclinacion={INCLINACIONES[i % INCLINACIONES.length]}
       >
-        <article className="etiqueta flex min-h-44 flex-col bg-verde-medio px-3.5 pt-10 pb-4 sm:px-4 text-crema">
+        <article className="etiqueta lamina flex min-h-44 flex-col bg-verde-medio px-2.5 pt-9 pb-4 text-crema sm:px-3">
+          {p.foto && (
+            <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-[0.875rem] bg-verde-profundo">
+              <img
+                src={p.foto.src}
+                alt={p.foto.alt}
+                decoding="async"
+                className="size-full object-cover"
+              />
+              {p.foto.muestra && <FotoMuestra corto />}
+            </div>
+          )}
+          <div className="flex flex-1 flex-col px-1">
           <h3 className="text-base leading-tight font-bold sm:text-lg">{TIPOS[p.tipo]}</h3>
           <p className="mt-1 text-sm">{OPERACIONES[p.operacion].etiqueta}</p>
           <p className="mt-1 text-sm">{p.zona ?? 'Zona por publicar'}</p>
           <p className="mt-auto pt-4">
             <span className="sello">{ESTADOS[p.estado]}</span>
           </p>
+          </div>
         </article>
       </Colgante>
     </li>

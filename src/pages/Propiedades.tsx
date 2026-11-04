@@ -14,7 +14,7 @@ export function Propiedades() {
   const cambiar = (f: Filtro) => setParams(filtroAParams(f), { replace: true })
 
   return (
-    <section aria-label="Catálogo de propiedades" className="tablero">
+    <section aria-label="Catálogo de propiedades" className="luz [--luz-w:70%] [--luz-x:25%] [--luz-y:0%]">
       <div className="riel" />
       <div className="mx-auto -mt-3.5 grid max-w-6xl gap-x-12 gap-y-14 px-5 pb-16 lg:grid-cols-[minmax(0,24rem)_1fr]">
         <div className="lg:sticky lg:top-0 lg:self-start">

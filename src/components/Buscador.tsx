@@ -72,7 +72,7 @@ export function Buscador({
       <form
         role="search"
         onSubmit={enviar}
-        className="etiqueta etiqueta-grande sobre-crema bg-crema px-6 pt-12 pb-6 text-verde-profundo sm:px-8"
+        className="etiqueta etiqueta-grande lamina sobre-crema bg-crema px-6 pt-12 pb-6 text-verde-profundo sm:px-8"
       >
         <Titulo className="font-display text-[2.5rem] leading-[1.05] font-bold text-balance text-verde-profundo sm:text-5xl lg:text-[3.5rem]">
           {titulo}
