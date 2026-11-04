@@ -270,7 +270,7 @@ La profundidad es física: las cosas cuelgan o se clavan delante del tablero y p
 ### Shadow Vocabulary
 - **Sombra de colgante** (`filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4))`): toda etiqueta y el letrero. Va en un contenedor sin máscara, porque la máscara del ojal recortaría la sombra.
 - **Sombra de tachuela** (`filter: drop-shadow(0 3px 2px rgb(1 22 11 / 0.6))`): la cabeza de latón de la tachuela, corta porque está pegada al tablero.
-- **Lámina** (degradado vertical: blanco al 7% arriba, transparente al 45%, oscurecido al 6% abajo): brillo de papel sobre toda etiqueta (buscador, llaves, locales, cierre). No es sombra; no se aplica a impresiones ni al letrero.
+- **Lámina** (degradado vertical: blanco al 7% arriba, transparente al 45%, verde oscuro del sistema al 8% abajo): brillo de papel sobre toda etiqueta (buscador, llaves, locales, cierre). No es sombra; no se aplica a impresiones ni al letrero.
 - **Sombra de riel** (`box-shadow: 0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08)`): dispersión negativa para que no se derrame por los extremos y los tramos contiguos se unan; brillo superior de 1px.
 
 ### Named Rules
