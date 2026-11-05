@@ -7,7 +7,7 @@ import { useModo } from '../modo'
  * La puerta dividida: el hero. Dos hojas, Comprar y Rentar; la activa es
  * más grande. Al entrar, la puerta aparece cerrada (verde, tiradores de
  * latón, el símbolo sobre la rendija) y se abre: el momento fuerte del
- * sitio, una vez por visita. Elegir una hoja la abre a pantalla completa y
+ * sitio, una vez por carga de página. Elegir una hoja la abre a pantalla completa y
  * deja la otra como pestaña para volver.
  */
 
@@ -28,10 +28,14 @@ const HOJAS: Record<Operacion, { nombre: string; frase: string; accion: string; 
 
 const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// La puerta se abre una vez por carga de página (también al recargar), no al
+// volver a Inicio desde el menú dentro del mismo sitio.
+let yaSeAbrio = false
+
 export function Puerta() {
   const { modo, cambiar } = useModo()
   const [elegido, setElegido] = useState(false)
-  const [abierta, setAbierta] = useState(() => reducido() || sessionStorage.getItem('puerta-abierta') === '1')
+  const [abierta, setAbierta] = useState(() => reducido() || yaSeAbrio)
   const [abriendo, setAbriendo] = useState(false)
   const raiz = useRef<HTMLElement>(null)
   const rendija = useRef<HTMLSpanElement>(null)
@@ -42,7 +46,7 @@ export function Puerta() {
     const t = setTimeout(() => {
       setAbierta(true)
       setAbriendo(true)
-      sessionStorage.setItem('puerta-abierta', '1')
+      yaSeAbrio = true
     }, 450)
     return () => clearTimeout(t)
   }, [abierta])
