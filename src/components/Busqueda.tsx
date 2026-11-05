@@ -54,7 +54,7 @@ export function Busqueda({ className = '' }: { className?: string }) {
         value={zona}
         onChange={(e) => setZona(e.target.value)}
         placeholder={modo === 'venta' ? 'Colonia o ciudad para comprar' : 'Colonia o ciudad para rentar'}
-        className="min-h-12 flex-1 rounded-full px-4 text-base placeholder:text-tinta-suave focus:outline-none"
+        className="min-h-12 flex-1 rounded-full px-4 text-base placeholder:text-tinta-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dorado-oscuro"
       />
       <button
         type="submit"

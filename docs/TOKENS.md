@@ -1,5 +1,7 @@
 # Tokens de diseño — ARCHO Inmobiliaria
 
+> **Actualización (rediseño «puerta dividida»):** el fondo principal ahora es **blanco**; el verde profundo es tinta y superficies de marca (menú, pie, paneles) y el dorado es acento. Se agregó el derivado `tinta-suave` `#2F5A43` para texto secundario: **7.88:1 sobre blanco**, **6.70:1 sobre crema**. El sistema vigente está en `DESIGN.md`; las mediciones de abajo siguen siendo válidas para los pares sobre verde.
+
 Fuente: `referencia/BRANDBOOK-ARCHO-INMOBILIARIA.pdf` (páginas "Colorimetría" y "Tipografía").
 Implementación: bloque `@theme` en `src/index.css`. Tailwind arranca **sin** su paleta por defecto (`--color-*: initial`), así que solo existen estos colores.
 

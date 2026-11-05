@@ -74,7 +74,7 @@ export function Propiedades() {
               </Chip>
             ))}
           </div>
-          <label className="flex min-h-11 flex-1 items-center gap-2 rounded-full bg-blanco px-4 lg:min-w-60">
+          <label className="flex min-h-11 flex-1 items-center gap-2 rounded-full bg-blanco px-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-dorado-oscuro lg:min-w-60">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" className="shrink-0 text-tinta-suave">
               <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
               <path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -97,8 +97,8 @@ export function Propiedades() {
 
         {lista.length > 0 ? (
           <div key={`${modo}-${tipo}`} className="aparece mt-5 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {lista.map((p) => (
-              <Tarjeta key={p.id} p={p} />
+            {lista.map((p, i) => (
+              <Tarjeta key={p.id} p={p} className={i === 0 ? 'sm:col-span-2 lg:row-span-1' : ''} />
             ))}
           </div>
         ) : (

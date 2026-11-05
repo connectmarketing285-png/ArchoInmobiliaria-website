@@ -27,7 +27,7 @@
   /* Derivado, NO oficial (aprobado): crema para superficies cálidas y texto sobre verde. */
   --color-crema: #f3ecdd;
 
-  /* Tinta secundaria sobre blanco: verde medio aclarado, 7.4:1 sobre blanco. */
+  /* Tinta secundaria (derivada): 7.88:1 sobre blanco, 6.70:1 sobre crema. */
   --color-tinta-suave: #2f5a43;
 
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;

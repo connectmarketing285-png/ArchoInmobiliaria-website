@@ -1,6 +1,6 @@
 ---
 name: ARCHO Inmobiliaria
-description: El tablero de llaves de la oficina; cada propiedad es una llave en su gancho y buscar es llenar tu propia etiqueta.
+description: Una puerta dividida que se abre sobre un terreno blanco de curvas de nivel; comprar o rentar es elegir una hoja.
 colors:
   verde-profundo: "#05381E"
   verde-medio: "#195C3A"
@@ -8,35 +8,50 @@ colors:
   dorado-claro: "#BF9C5A"
   blanco: "#FFFFFF"
   crema: "#F3ECDD"
-  tablero-hueco: "#01170c"
-  tablero-canto: "rgb(46 125 84 / 0.85)"
-  luz-lampara: "rgb(70 150 104 / 0.3)"
+  tinta-suave: "#2F5A43"
 typography:
-  display:
-    fontFamily: "Playfair Display, ui-serif, Georgia, serif"
-    fontSize: "2.5rem"
+  nombre-hoja:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 7vw, 5rem)"
     fontWeight: 700
-    lineHeight: 1.05
-  display-lg:
+    lineHeight: 1
+  frase-puerta:
     fontFamily: "Playfair Display, ui-serif, Georgia, serif"
-    fontSize: "3.5rem"
+    fontSize: "clamp(1.15rem, 2.4vw, 1.75rem)"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.25
+  lema:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(4rem, 15vw, 13rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
+  relato:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 4.6vw, 4rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Playfair Display, ui-serif, Georgia, serif"
-    fontSize: "2.25rem"
-    fontWeight: 400
-    lineHeight: 1.04
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 5vw, 4rem)"
+    fontWeight: 700
+    lineHeight: 1.02
+  afirmacion:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.5vw, 3.5rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+  seccion:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.85rem, 3.4vw, 2.75rem)"
+    fontWeight: 700
+    lineHeight: 1.25
   title:
     fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "1.25rem"
     fontWeight: 700
-    lineHeight: 1.25
-  title-sm:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.4
   body-lg:
     fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
@@ -47,328 +62,260 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
-  body-sm:
+  label:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+  marca:
     fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.43
-  campo:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 700
-  sello:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 700
-    lineHeight: 1.4
-    letterSpacing: "0.14em"
-  sello-muestra:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.625rem"
-    fontWeight: 700
-    lineHeight: 1.4
-    letterSpacing: "0.14em"
-  nav:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-  logotipo:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.02em"
-  logotipo-sub:
-    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.625rem"
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "0.24em"
+    letterSpacing: "0.01em"
 rounded:
-  impresion-foto: "2px"
-  sello: "4px"
-  impresion: "4px"
-  etiqueta-pie: "10px"
-  letrero: "12px"
-  ventana-foto: "14px"
-  etiqueta-grande-pie: "16px"
-  etiqueta-hombro: "28px"
-  etiqueta-grande-hombro: "40px"
-  etiqueta: "28px 28px 10px 10px"
-  etiqueta-grande: "40px 40px 16px 16px"
+  campo: "16px"
+  foto: "20px"
+  hoja: "22px"
   full: "9999px"
 spacing:
+  marco: "10px"
+  marco-lg: "24px"
   gutter: "20px"
-  ojal-x-lateral: "24px"
-  riel: "14px"
-  tablero-paso: "28px"
-  seccion: "96px"
-  seccion-lg: "128px"
+  gutter-lg: "40px"
+  seccion: "80px"
+  seccion-lg: "112px"
   contenedor: "72rem"
 components:
-  etiqueta-buscador:
-    backgroundColor: "{colors.crema}"
-    textColor: "{colors.verde-profundo}"
-    rounded: "{rounded.etiqueta-grande}"
-    padding: "48px 24px 24px"
-  etiqueta-llave:
-    backgroundColor: "{colors.verde-medio}"
-    textColor: "{colors.crema}"
-    rounded: "{rounded.etiqueta}"
-    padding: "36px 10px 16px"
-  ventana-foto:
-    backgroundColor: "{colors.verde-profundo}"
-    rounded: "{rounded.ventana-foto}"
-  impresion:
-    backgroundColor: "{colors.crema}"
-    rounded: "{rounded.impresion}"
-    padding: "8px"
-  rotulo-muestra:
-    backgroundColor: "rgb(5 56 30 / 0.85)"
-    textColor: "{colors.crema}"
-    typography: "{typography.sello-muestra}"
-    rounded: "{rounded.sello}"
-    padding: "2px 6.4px"
   button-primary:
     backgroundColor: "{colors.verde-profundo}"
-    textColor: "{colors.blanco}"
-    typography: "{typography.campo}"
+    textColor: "{colors.crema}"
     rounded: "{rounded.full}"
-    padding: "0 24px"
-    height: "52px"
+    padding: "0 28px"
+    height: "48px"
   button-primary-hover:
     backgroundColor: "{colors.verde-medio}"
-  cta-cabecera:
-    backgroundColor: "{colors.dorado-claro}"
-    textColor: "{colors.verde-profundo}"
-    rounded: "{rounded.full}"
-    padding: "0 16px"
-    height: "44px"
-  cta-cabecera-hover:
-    backgroundColor: "{colors.crema}"
   pastilla-crema:
     backgroundColor: "{colors.crema}"
     textColor: "{colors.verde-profundo}"
     rounded: "{rounded.full}"
+    padding: "0 24px"
+    height: "48px"
+  pastilla-crema-hover:
+    backgroundColor: "{colors.blanco}"
+  conmutador-indicador:
+    backgroundColor: "{colors.dorado-claro}"
+    textColor: "{colors.verde-profundo}"
+    rounded: "{rounded.full}"
+    height: "40px"
+  chip:
+    backgroundColor: "{colors.blanco}"
+    textColor: "{colors.verde-profundo}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
     padding: "0 16px"
     height: "44px"
-  pastilla-crema-hover:
-    backgroundColor: "{colors.dorado-claro}"
-  campo-renglon:
-    backgroundColor: "transparent"
+  chip-activo:
+    backgroundColor: "{colors.verde-profundo}"
+    textColor: "{colors.crema}"
+  campo:
+    backgroundColor: "{colors.blanco}"
     textColor: "{colors.verde-profundo}"
-    typography: "{typography.campo}"
-    rounded: "0"
+    typography: "{typography.body}"
+    rounded: "{rounded.campo}"
+    padding: "0 16px"
     height: "48px"
-  sello:
-    textColor: "currentColor"
-    typography: "{typography.sello}"
-    rounded: "{rounded.sello}"
-    padding: "2px 6.4px"
-  letrero:
-    backgroundColor: "{colors.verde-medio}"
-    textColor: "{colors.blanco}"
-    rounded: "{rounded.letrero}"
-    padding: "32px 24px 24px"
+  panel-verde:
+    backgroundColor: "{colors.verde-profundo}"
+    textColor: "{colors.crema}"
+    rounded: "{rounded.hoja}"
+    padding: "32px"
+  panel-crema:
+    backgroundColor: "{colors.crema}"
+    textColor: "{colors.verde-profundo}"
+    rounded: "{rounded.hoja}"
+    padding: "32px"
+  tarjeta-foto:
+    backgroundColor: "{colors.crema}"
+    rounded: "{rounded.foto}"
 ---
 
 # Design System: ARCHO Inmobiliaria
 
 ## Overview
 
-**Creative North Star: "El tablero de llaves"**
+**Creative North Star: "La puerta dividida"**
 
-El sitio es el tablero de llaves de una oficina inmobiliaria. Toda la página es una sola superficie perforada en verde profundo, con hoyos de verdad y el grano de un tablero pintado, dividida en zonas por rieles de madera pintada en verde medio; cada zona recibe su propio charco de luz de lámpara. De esos rieles cuelgan ganchos de latón, de los ganchos cuelgan aros, y de los aros cuelgan etiquetas de llavero. Cada propiedad es una llave con su etiqueta; buscar es llenar tu propia etiqueta crema; las llamadas a la acción también son etiquetas que cuelgan. El acceso es literal: nada de foto de fachada a sangre con buscador encima ni rejilla de tarjetas. La fotografía entra como objeto del tablero: una impresión con borde crema clavada con tachuela de latón, o una ventana en la etiqueta de la llave.
+El sitio abre con una puerta de dos hojas: Comprar y Rentar. Al cargar la página la puerta aparece cerrada, verde profundo, con tiradores de latón y el símbolo de ARCHO sobre la rendija; una luz dorada respira en la junta y las hojas se deslizan hacia afuera para dejar ver las fotos. Ese es el único momento fuerte de movimiento. Detrás de la puerta, el terreno: un fondo blanco recorrido por curvas de nivel verdes casi transparentes, una de cada cinco en latón, que hablan de suelo, ubicación y patrimonio sin decirlo.
 
-Una sola forma, la etiqueta (esquinas superiores muy redondeadas, inferiores apenas, y un ojal perforado de verdad por el que se ve el tablero), se repite a todas las escalas: buscador, ficha de propiedad, CTA de cierre. El latón en reposo es dorado oscuro; se enciende a dorado claro solo cuando es la señal activa. Los estados se rotulan sobre la etiqueta misma (DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL), nunca como avisos sueltos. Lo provisional se ve provisional: toda foto de stock lleva el rótulo "Foto de muestra" (o "Muestra" en la etiqueta) y el crédito en el pie, hasta que lleguen las fotos del cliente.
+El blanco es el suelo de todo el sitio. El verde profundo es la tinta y la materia de marca: cuando aparece como superficie es una pieza con esquinas suaves (la cápsula de navegación que flota, la hoja del pie, el panel de Misión, el mapa de Contacto, las hojas cerradas de la puerta), nunca una franja a todo el ancho. El dorado es luz: el indicador que se desliza en el conmutador, el subrayado que se dibuja, la rendija, el hilo que une Misión y Visión, el punto que late en el mapa.
 
-La densidad es de móvil primero (375px): una columna, márgenes de 20px, áreas táctiles de 44px. El movimiento es físico y corto: una etiqueta que se toca se balancea desde su gancho y vuelve al reposo; las etiquetas del tablero nunca cuelgan perfectamente rectas.
+El registro es cercano y claro, de celular primero: una columna, márgenes de 20px, áreas táctiles de 44px o más. Fuera de la puerta todo es calmo: entradas suaves al cambiar Comprar/Rentar y, en Nosotros, una historia contada con el scroll (palabras que se encienden, un hilo de latón que se dibuja, el lema que se desliza). Lo que el cliente aún no entrega se ve como [marcador], nunca inventado.
 
 **Key Characteristics:**
-- Una sola superficie: el tablero perforado es el fondo de toda la página; las secciones son zonas del mismo tablero separadas por rieles y bañadas por su propia luz, no cajas apiladas.
-- Una sola forma: la etiqueta de llavero con ojal perforado, en dos escalas.
-- Jerarquía colgante: riel → gancho → aro → etiqueta, siempre en ese orden.
-- Latón con dos estados: dorado oscuro en reposo, dorado claro como señal activa.
-- Estados rotulados sobre el objeto con el sello.
-- Fotografía como objeto físico: impresión clavada o ventana en la etiqueta, nunca a sangre; la de muestra siempre rotulada.
-- Paleta, tipografías y logo del brandbook, fijos.
+- Fondo blanco con curvas de nivel; el verde profundo es tinta y pieza, no fondo de página.
+- Una puerta dividida como hero: la hoja activa crece, la elegida llena la pantalla y la otra queda como pestaña.
+- Comprar/Rentar es un estado global (en la URL) que cambia hero, destacadas, catálogo y formulario.
+- Dorado como luz, nunca como texto.
+- Esquinas de 22px en toda pieza grande; pastillas para todo control.
+- Un solo momento fuerte de movimiento; el resto, calmo o ligado al scroll.
+- Poppins en todo; Playfair solo en las frases de la puerta.
 
 ## Colors
 
-Dos verdes de tablero, dos dorados de latón y dos tintas claras; solo existen los colores de marca (la paleta por defecto de Tailwind está anulada), más tres derivados de verde que solo construyen la profundidad del tablero. Los contrastes medidos viven en `docs/TOKENS.md`; aquí solo se citan los que deciden una regla.
+Cinco oficiales del brandbook y dos derivados aprobados; la paleta por defecto de Tailwind está anulada, así que no existe otro color. Contrastes completos en `docs/TOKENS.md`.
 
 ### Primary
-- **Verde Profundo de Tablero** (oficial): la superficie de todo el sitio (y la barra de cabecera, lisa), la tinta de las etiquetas crema (títulos, campos, bordes de renglón) y el fondo del botón primario dentro de una etiqueta crema.
+- **Verde Profundo** (oficial): tinta de todo el texto sobre blanco (13.2:1) y superficie de las piezas de marca: cápsula de navegación, menú de celular, pie, panel de Misión, mapa, hojas cerradas de la puerta, botón primario, chip activo. También el velo de las fotos (degradado de verde a transparente) que sostiene el texto sobre imagen.
 
 ### Secondary
-- **Verde Medio de Riel** (oficial): rieles, etiquetas del tablero (fichas de propiedad, CTA de locales) y el letrero colgado. Contra verde profundo da 1.66:1: es cambio de plano, nunca indicador ni borde de estado.
+- **Verde Medio** (oficial): solo el hover del botón primario y el color de la barra de scroll. Contra verde profundo da 1.66:1: nunca indicador.
 
 ### Tertiary
-- **Latón en Reposo** (dorado oscuro, oficial): ganchos, aros y llaves en reposo. Solo decorativo sobre verde (2.83:1); nunca texto.
-- **Latón Encendido** (dorado claro, oficial): la señal activa y nada más: ganchos/aros/llaves de las etiquetas que coinciden con el filtro, el latón del buscador, el hover de las etiquetas que son enlace, el CTA de cabecera, el subrayado de enlaces y del enlace de navegación activo, el anillo de foco sobre verde, la selección de texto y el cursor de escritura.
+- **Dorado Claro** (oficial): la luz del sistema, siempre sobre verde (5.1:1): indicador del conmutador, subrayado del enlace de navegación activo, rendija y tiradores de la puerta, punto del mapa, anillo de foco dentro de piezas verdes, selección de texto. Sobre blanco solo como trazo decorativo (subrayado en reposo de `enlace-trazo`, hilo de Misión/Visión), porque ahí da 2.59:1.
+- **Dorado Oscuro** (oficial): el latón sobre blanco: anillo de foco general (4.67:1), cursor de escritura, curvas maestras del fondo topográfico (al 30%), palomita de confirmación, contorno de "Compromiso" en el lema.
 
 ### Neutral
-- **Blanco** (oficial): títulos (`h1`–`h6`), navegación activa, logotipo, texto del botón primario y del letrero.
-- **Crema Cálido** (derivado, NO oficial, aprobado por el cliente para cuerpo de texto): color por defecto del cuerpo sobre verde (11.22:1 sobre verde profundo, 6.78:1 sobre verde medio) y papel de las etiquetas que el visitante llena o toca (buscador, CTA de cierre, pastilla dentro de la etiqueta de locales) y del borde de las impresiones fotográficas. No se usa en logo ni piezas de marca.
-
-### Profundidad del tablero (derivados, solo materia)
-- **Hueco del Tablero** (verde casi negro): el núcleo de cada perforación. Solo en el patrón del tablero.
-- **Canto Iluminado** (verde claro translúcido): el borde interior inferior de cada perforación, el que recibe la luz de arriba. Solo en el patrón del tablero.
-- **Luz de Lámpara** (verde claro al 30%): el charco de luz de cada zona. Solo en la utilidad de luz.
+- **Blanco** (oficial): el suelo de todas las páginas, fondo de campos y chips; sobre verde, títulos y el nombre de las hojas.
+- **Crema** (derivado, aprobado): texto sobre verde (11.22:1), botón-pastilla sobre verde o foto, panel de Visión y de confirmación, fondo de foto mientras carga, barra de filtros (al 60%) y relleno del selector del buscador. No se usa en logo ni piezas de marca.
+- **Tinta Suave** (derivado): texto secundario sobre blanco (7.88:1), crema (6.70:1) y crema al 60% (7.18:1): bajadas, párrafos de relato, placeholders, conteos y los [marcadores].
 
 ### Named Rules
-**The Latón Encendido Rule.** El dorado claro significa "esto es lo activo": coincide, está enfocado, está bajo el puntero, es la acción principal. Si un dorado claro no responde a ninguna de esas preguntas, sobra.
+**The Dorado Es Luz Rule.** El dorado se enciende, se dibuja o late; nunca es texto. Dorado claro solo indica sobre verde; sobre blanco el latón que debe verse (foco, check) es dorado oscuro.
 
-**The Dos Verdes No Hablan Rule.** Verde medio sobre verde profundo nunca comunica estado (1.66:1). Indicadores, subrayados activos y foco van en dorado claro.
-
-**The Materia No Habla Rule.** Hueco, canto y luz de lámpara son materia del tablero: nunca texto, borde, fondo de pieza ni indicador de estado.
-
-**The Foco Según Papel Rule.** Sobre verde, el anillo de foco es dorado claro (2px, separación 3px). Dentro de una superficie crema (`sobre-crema`) el dorado claro no llega a 3:1 y el anillo pasa a verde profundo; el cursor de escritura también.
+**The Blanco Es Suelo Rule.** La página es blanca. El verde profundo entra como pieza redondeada que flota o se apoya en el blanco, enmarcada a 10px del borde (24px desde 1024px), nunca como banda de color a todo el ancho.
 
 ## Typography
 
-**Display Font:** Playfair Display (con ui-serif, Georgia)
+**Display Font:** Playfair Display (con ui-serif, Georgia), solo en la puerta
 **Body Font:** Poppins (con ui-sans-serif, system-ui)
 
-**Character:** Poppins lleva el sitio entero, cercano y claro; Playfair aparece solo para la frase destacada, como la frase escrita a mano en una etiqueta. Pesos cargados: 400 y 700, los del brandbook.
+**Character:** Poppins lleva todo el sitio, títulos incluidos, en negrita compacta y grande; la jerarquía sale de la escala y no de cambiar de familia. Playfair aparece una sola vez, como la frase escrita sobre cada hoja de la puerta. Pesos cargados: 400 y 700.
 
 ### Hierarchy
-- **Display / Display-lg** (Playfair 700; 2.5rem en móvil, 3rem desde 640px, 3.5rem desde 1024px; interlineado 1.05; `text-wrap: balance`): la pregunta de la etiqueta-buscador, "¿Dime qué buscas?" en Inicio, "Propiedades" en el catálogo.
-- **Headline** (Playfair 400; 2–2.25rem en móvil, 2.75–3rem desde 640px; interlineado 1.04–1.06; ancho 14–16ch; balance): las frases aprobadas del brandbook que abren cada zona.
-- **Title** (Poppins 700, 1.5rem): títulos de bloque y el título de la etiqueta CTA; 1.25rem en la etiqueta de locales.
-- **Title-sm** (Poppins 700, 1rem en móvil y 1.125rem desde 640px, interlineado ajustado): tipo de inmueble en la ficha del tablero.
-- **Body-lg** (Poppins 400, 1.125rem, interlineado 1.625, máx. ~65ch): párrafos de relato.
-- **Body / Body-sm** (Poppins 400, 1rem / 0.875rem): texto de ficha, avisos de muestra, pie.
-- **Campo** (Poppins 700, 1.0625rem): valor elegido en cada renglón del buscador; el placeholder baja a 400 en verde medio, la etiqueta del renglón ("Busco", "para", "en") va en 400.
-- **Sello** (Poppins 700, 0.6875rem, tracking 0.14em, mayúsculas): estado rotulado en la etiqueta.
-- **Sello-muestra** (Poppins 700, 0.625rem, tracking 0.14em, mayúsculas): el rótulo "Foto de muestra" / "Muestra" sobre fotos de stock; un paso por debajo del sello para no competir con el estado.
-- **Nav** (Poppins 400, 0.9375rem): enlaces de la barra de escritorio.
-- **Logotipo / Logotipo-sub** (Poppins 700 a 1.375rem con tracking 0.02em; Poppins 400 a 0.625rem con tracking 0.24em; interlineado 1): solo el logotipo compuesto provisional.
+- **Nombre de hoja** (Poppins 700, clamp(2.25rem, 7vw, 5rem), interlineado 1): "Comprar" / "Rentar" en la puerta, en blanco. Plegada, baja a 1.125rem y se lee "¿Prefieres Rentar?".
+- **Frase de puerta** (Playfair 700, clamp(1.15rem, 2.4vw, 1.75rem), interlineado 1.25, máx. 22ch): la frase aprobada de cada hoja.
+- **Lema** (Poppins 700, clamp(4rem, 15vw, 13rem), interlineado 0.95, tracking −0.03em): Calidad · Compromiso · Confianza en Nosotros; la palabra central en contorno de 2px dorado oscuro.
+- **Relato** (Poppins 700, clamp(1.9rem, 4.6vw, 4rem), interlineado 1.12, tracking −0.01em): el párrafo que se enciende palabra por palabra.
+- **Headline** (Poppins 700, clamp(2.25rem, 5vw, 4rem), interlineado 1.02): `h1` de Propiedades, Contacto y 404.
+- **Afirmación** (Poppins 700, clamp(2rem, 4.5vw, 3.5rem), interlineado 1.05, 14–15ch): frase sobre la foto de locales y el cierre de Inicio.
+- **Sección** (Poppins 700, clamp(1.85rem, 3.4vw, 2.75rem), interlineado 1.25): `h2` de sección.
+- **Title** (Poppins 700, 1.25rem): título de tarjeta; 1.5–2.25rem en paneles (Misión, Visión, Visítanos, confirmación).
+- **Body-lg** (Poppins 400, 1.125rem, interlineado 1.625, 38–50ch): bajadas y relato, en tinta suave sobre blanco.
+- **Body** (Poppins 400, 1rem): campos y texto corriente.
+- **Label** (Poppins 700, 0.9375rem): leyendas del formulario, chips, conmutador (13px en celular, 14px desde 1024px), enlaces de la cápsula (400).
+- **Marca** (Poppins 400, 0.875rem, tracking 0.01em, tinta suave): datos pendientes entre corchetes.
 
 ### Named Rules
-**The Dos o Tres Líneas Rule.** Playfair solo en destacados. Si el texto pasa de dos o tres líneas, va en Poppins.
+**The Playfair Solo en la Puerta Rule.** La serifa vive en las dos frases de las hojas. Cualquier otro título, por grande que sea, va en Poppins 700.
 
-**The Dos Pesos Rule.** Solo 400 y 700. Otro peso o una itálica exigen cargarlo primero en `index.html`; no se sintetizan.
+**The Dos Pesos Rule.** Solo 400 y 700. Ni itálicas ni pesos intermedios sin cargarlos antes en `index.html`.
 
 ## Layout
 
-Móvil primero. Contenedor centrado de 72rem con margen lateral de 20px. Las zonas del tablero abren y cierran con un riel a todo el ancho; el contenido que cuelga se sube 14px (el grosor del riel) para que los ganchos queden atornillados sobre él.
+Celular primero. Contenedor de 72rem centrado con margen lateral de 20px (40px desde 1024px). Las piezas a sangre (puerta, foto de locales, pie) no tocan el borde: quedan enmarcadas a 10px (24px desde 1024px), así el blanco siempre rodea al verde.
 
-- **Tablero perforado:** fondo del `body`, de toda la página; la barra de cabecera es la única franja lisa. Cada perforación tiene un núcleo de hueco de 2.4px de radio (borde a 2.9px) y, 1.5px más abajo, el canto iluminado de 2.9px (borde a 3.4px), así se lee como agujero con luz desde arriba. Paso de 28px en ambas direcciones, desplazado 14px. Encima, un grano de ruido fractal (SVG `feTurbulence`, frecuencia 0.85, 2 octavas, blanco al 9% de alfa) en mosaico de 180px.
-- **Luz de lámpara:** cada zona lleva su charco de luz detrás del contenido: elipse radial de luz de lámpara a transparente al 70%, 55% de ancho por 60% de alto, centrada por defecto en 50% / 45%. Se ajusta por zona con tres variables (posición x, posición y, ancho): las zonas de búsqueda la suben al borde superior (y 0%, ancho 70%) sobre la columna del buscador; las de relato, locales y cierre la corren hacia la impresión o la etiqueta (x 68–78%). Se apaga antes del borde de la sección, sin cortes entre zonas.
-- **Zona de búsqueda:** una columna en móvil; desde 1024px, etiqueta-buscador en columna de hasta 26rem (24rem y pegajosa en el catálogo) y tablero a la derecha, bajado 96px para que la primera fila de llaves cuelgue más abajo que el buscador.
-- **Tablero de llaves:** 1 columna bajo 360px, 2 desde 360px, 3 desde 640px; separación 24px horizontal (40px desde 640px) y 32px vertical. Los tramos de riel de cada llave se extienden hasta la mitad del hueco, así una fila se lee como un solo riel continuo.
-- **Ritmo vertical:** zonas separadas por 96px (128px desde 1024px); el cierre, 112px (144px).
-- **Relato:** titular y párrafo (columna de hasta 34rem) a la izquierda; en escritorio, una impresión clavada a la derecha en columna de hasta 28rem.
-- **Locales:** titular y párrafo a la izquierda (hasta 26rem); a la derecha la impresión del local y, colgando de su borde inferior, la etiqueta-enlace alineada a la derecha.
-- **Breakpoints:** 360px, 640px, 768px (navegación de escritorio), 1024px.
+- **Puerta:** ocupa la altura de la ventana (mín. 560px), con 84px arriba (96px desde 1024px) para la cápsula. En celular las hojas se apilan y la rendija es horizontal (12px); desde 1024px van lado a lado con rendija vertical (14px). Proporción de crecimiento: activa 1.75, inactiva 1 (1.25 al hover), plegada casi 0 con 64px de pestaña (76px de ancho, texto vertical, en escritorio).
+- **Destacadas:** encabezado con enlace a la derecha, buscador debajo y una composición desigual: la primera propiedad grande a la izquierda (1.4fr, dos filas) y dos más a la derecha (1fr).
+- **Catálogo:** barra de filtros en panel crema al 60%; resultados en 1, 2 (desde 640px) y 3 columnas (desde 1024px), separación 32px horizontal y 48px vertical.
+- **Relato y Contacto:** dos columnas asimétricas desde 1024px (1fr/1.1fr, 1.35fr/1fr); el mapa de Contacto queda pegajoso a 112px.
+- **Misión / Visión:** dos paneles; Visión baja 160px en escritorio para que el hilo de latón la alcance en diagonal.
+- **Ritmo vertical:** secciones de 80px (112px desde 1024px); los cierres, 96px (128px).
+- **Fondo topográfico:** cubre cada página o tramo blanco detrás del contenido, con bordes superior e inferior desvanecidos (8%) para no marcar dónde empieza.
+- **Breakpoints:** 640px, 1024px (navegación de escritorio, hojas lado a lado).
 
 ## Elevation & Depth
 
-La profundidad es física: las cosas cuelgan o se clavan delante del tablero y proyectan sombra sobre él. La superficie no proyecta sombra, pero tiene materia: perforaciones con hueco y canto iluminado, grano de pintura y un charco de luz de lámpara por zona. Las etiquetas llevan un brillo de lámina leve de arriba abajo.
+Casi plano. La profundidad la dan el blanco alrededor de las piezas verdes, el velo de las fotos y la luz dorada. Solo dos cosas proyectan sombra: lo que flota sobre el contenido (la cápsula de navegación) y la barra de búsqueda sobre el terreno. El brillo dorado no es sombra: es la luz de la rendija y los tiradores.
 
 ### Shadow Vocabulary
-- **Sombra de colgante** (`filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4))`): toda etiqueta y el letrero. Va en un contenedor sin máscara, porque la máscara del ojal recortaría la sombra.
-- **Sombra de tachuela** (`filter: drop-shadow(0 3px 2px rgb(1 22 11 / 0.6))`): la cabeza de latón de la tachuela, corta porque está pegada al tablero.
-- **Lámina** (degradado vertical: blanco al 7% arriba, transparente al 45%, verde oscuro del sistema al 8% abajo): brillo de papel sobre toda etiqueta (buscador, llaves, locales, cierre). No es sombra; no se aplica a impresiones ni al letrero.
-- **Sombra de riel** (`box-shadow: 0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08)`): dispersión negativa para que no se derrame por los extremos y los tramos contiguos se unan; brillo superior de 1px.
+- **Cápsula** (`box-shadow: 0 10px 30px rgb(1 22 11 / 0.28)`): la navegación flotante.
+- **Buscador** (`box-shadow: 0 10px 30px rgb(5 56 30 / 0.08)`): la barra de búsqueda de Inicio, con borde verde profundo al 10%.
+- **Luz de rendija** (`box-shadow: 0 0 16px 3px rgb(191 156 90 / 0.55)`): la junta de la puerta; sube a `0 0 40px 10px rgb(191 156 90 / 0.9)` en el destello de apertura.
+- **Luz de tirador** (`box-shadow: 0 0 12px rgb(191 156 90 / 0.5)`): los tiradores de latón de las hojas cerradas.
 
 ### Named Rules
-**The Cuelga o Es Tablero Rule.** Solo proyecta sombra lo que cuelga de un gancho, lo que está clavado con tachuela, o el riel mismo. Un bloque que no cuelga ni está clavado es tablero y queda sin sombra.
-
-**The Luz Contenida Rule.** La luz de lámpara va detrás del contenido y se apaga antes del borde de su zona; nunca dibuja un rectángulo ni marca dónde empieza una sección.
-
-**The Orden de Capas Rule.** Gancho delante de todo; aro detrás de la etiqueta, asomando por el ojal; llave entre aro y etiqueta, cayendo por fuera del hombro.
+**The Solo Flota la Cápsula Rule.** Tarjetas, paneles y fotos van planos. Sombra fuerte solo para lo que flota sobre el contenido.
 
 ## Shapes
 
-- **Etiqueta** (28px arriba, 10px abajo): ojal perforado con máscara radial, 7px de radio a 14px del borde superior, centrado. En el tablero el ojal se corre al hombro izquierdo (24px) y la llave cuelga por fuera.
-- **Etiqueta grande** (40px arriba, 16px abajo): ojal de 10px de radio a 20px del borde. Para buscador y CTA de cierre.
-- **Letrero** (12px parejo): dos ojillos perforados donde entran las puntas de dos ganchos.
-- **Pastilla** (redondeo total): botones y CTA.
-- **Sello** (4px): rótulo de estado de trazo fino.
-- **Campo del buscador** (sin redondeo): un renglón subrayado, como escribir sobre la etiqueta.
-- **Ventana de foto** (14px parejo, proporción 4/3): la foto dentro de la etiqueta de la llave, sobre el texto.
-- **Impresión** (4px el papel, 2px la foto): borde crema de 8px (10px desde 640px), girada entre −1.5° y 2°; la proporción se elige por ubicación (4/5, 4/3, 5/4, 16/10).
-- **Latón:** gancho dibujado (tornillo con centro perforado y gancho de trazo de 3px redondeado); aro circular de trazo de 3px, 48px (56px en grande); llave de cabeza redonda girada 14°; tachuela de 20px en dorado oscuro con reflejo blanco al 28%, centrada 10px por encima del borde superior de la impresión.
-
-**The Ojal Verdadero Rule.** El ojal es un agujero, no un círculo pintado: se ve el tablero (y sus perforaciones) a través de él.
+- **Hoja** (22px): puerta, foto de locales, pie, paneles de Misión, Visión, mapa y confirmación, barra de filtros, foto de Nosotros. Es la esquina de toda pieza grande.
+- **Foto de tarjeta** (20px, proporción 4/3): un paso menos que la hoja.
+- **Campo** (16px): campos de texto y área de mensaje.
+- **Pastilla** (redondeo total): botones, chips, conmutador, botón de menú, buscador desde 640px (22px en celular, donde se apila).
+- **Tiradores:** barras redondeadas de 72 × 6px en dorado claro, cerca de la rendija.
+- **Curvas de nivel:** anillos orgánicos de trazo de 1px que no escala, achatados; verde profundo al 10%, cada quinto en dorado oscuro al 30%.
 
 ## Components
 
-### Etiqueta-buscador (componente firma)
-La etiqueta crema grande que el visitante llena, colgada del gancho y aro en latón encendido.
-- **Forma:** etiqueta grande; padding 48px arriba (deja libre el ojal), 24px a los lados (32px desde 640px), 24px abajo.
-- **Contenido:** pregunta en Display; tres renglones "Busco [tipo] / para [operación] / en [zona]"; botón primario a todo el ancho cuando lleva acción.
-- **Interacción:** al cambiar tipo u operación, la etiqueta se balancea desde el gancho (900ms, `cubic-bezier(0.22, 1, 0.36, 1)`, ±1.6° amortiguado) y las llaves que no coinciden se atenúan. Sin movimiento si `prefers-reduced-motion`.
-
-### Llave del tablero
-Una propiedad = una llave colgada con su etiqueta verde medio.
-- **Forma:** etiqueta con lámina y ojal lateral a 24px, alto mínimo 176px, padding 36px arriba, 10px (12px desde 640px) a los lados, 16px abajo.
-- **Foto:** ventana de foto a todo el ancho sobre el texto (fondo verde profundo mientras carga), separada 12px; si es de muestra lleva el rótulo corto "Muestra". El texto va 4px más adentro que la foto.
-- **Contenido:** tipo (Title-sm, blanco heredado del encabezado), operación y zona en Body-sm crema, sello de estado al pie. Sin zona confirmada se escribe "Zona por publicar".
-- **Reposo:** inclinación natural de −1.5° a +1.5°, girando desde el ojal.
-- **Estados:** coincide → latón en dorado claro; no coincide → opacidad 35% y saturación 50%, transición de 500ms, y se oculta a lectores de pantalla.
-
-### Impresión clavada
-Una fotografía impresa clavada al tablero con una tachuela de latón: el modo de traer fotografía grande a una zona sin romper el tablero.
-- **Forma:** papel crema (4px de radio, borde de 8px; 10px desde 640px) y foto de 2px de radio con fondo verde medio mientras carga; sombra de colgante en la figura; giro de reposo leve, distinto en cada una.
-- **Tachuela:** en latón en reposo; nunca se enciende, porque no es interactiva.
-- **Muestra:** si la foto es de stock, lleva el rótulo "Foto de muestra".
-- **Combinación:** una etiqueta-enlace puede colgar del borde inferior de una impresión (locales), delante de ella.
-
-### Rótulo de muestra
-Rótulo sobre toda foto de stock provisional, abajo a la izquierda a 8px de los bordes: sello sin borde sobre verde profundo al 85%, texto crema en Sello-muestra. "Foto de muestra" en impresiones; "Muestra" en la ventana de la etiqueta (con el texto completo como `title`). Se retira cuando la foto es del cliente.
-
-### Buttons
-- **Shape:** pastilla (redondeo total), alto mínimo 44px (52px el primario del buscador).
-- **Primario en etiqueta crema:** verde profundo con texto blanco 700; hover a verde medio, presión a escala 0.99, transición de color de 200ms.
-- **CTA de cabecera (provisional "Agenda tu cita"):** dorado claro con texto verde profundo 700 de 0.875rem; hover a crema.
-- **Pastilla crema en etiqueta verde:** crema con texto verde profundo; con el hover sobre la etiqueta entera pasa a dorado claro. Lleva la flecha dibujada (16px, trazo 2px redondeado).
-- **Enlace de texto:** blanco 700 con subrayado dorado claro de 2px separado 8px; hover cambia el subrayado a crema.
-
-### Etiquetas-enlace (CTA colgantes)
-Las acciones de zona también cuelgan: etiqueta verde medio (locales) o etiqueta grande crema (cierre), con su pastilla dentro. Todo el colgante es el enlace; con el hover el latón se enciende y la etiqueta se balancea una vez (keyframe de 900ms, máx. 2°).
-
-### Inputs / Fields
-- **Style:** renglón sin fondo ni redondeo, subrayado inferior de 2px en verde profundo, alto mínimo 48px, valor en 700; los selectores llevan un chevrón dibujado a la derecha.
-- **Focus:** anillo verde profundo con separación de 2px (regla Foco Según Papel).
-
-### Sello
-- **Style:** rótulo en mayúsculas con borde de 1px en el color de la tinta (crema sobre verde medio), radio 4px.
-- **Vocabulario cerrado:** DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL. Cada etiqueta lleva exactamente uno.
-
-### Letrero
-Pieza de señalética colgada de dos ganchos: verde medio, texto blanco 700 en mayúsculas con tracking 0.14em, 1rem en móvil y 1.25rem desde 640px. Hoy lleva las tres líneas de ARCHO (Diseño · Construcción · Comercialización); en móvil se apilan.
+### La puerta (componente firma)
+Dos hojas de foto con velo verde (5% arriba a 90% abajo) y su nombre, frase y botón.
+- **Apertura:** a los 450ms de cargar, cada hoja cerrada se desliza fuera (1400ms, `cubic-bezier(0.65, 0, 0.2, 1)`), la rendija destella (1.6s) y el símbolo en crema se desvanece al 75%. El texto entra a los 900ms. Una vez por carga de página; no se repite al volver a Inicio dentro del sitio. Con `prefers-reduced-motion` la puerta ya está abierta.
+- **Elegir:** tocar la hoja la vuelve activa (crece en 850ms, la foto pasa de escala 1.08 a 1); su botón crema lleva al catálogo con la operación en la URL. Al elegir, la otra hoja se pliega a pestaña "¿Prefieres …?".
+- **Reposo:** la rendija respira (opacidad al 50%, 4s).
 
 ### Navigation
-- **Barra:** verde profundo, logotipo a la izquierda, enlaces a 0.9375rem en crema; hover a blanco; activo en blanco 700 con subrayado dorado claro de 2px separado 8px. CTA de cabecera siempre visible.
-- **Móvil (bajo 768px):** botón de menú de 44px con icono dibujado de dos líneas; el panel abre bajo un riel, enlaces de 1.25rem y 52px de alto separados por líneas verde medio.
-- **Pie:** riel superior, logotipo, lema en 0.875rem con tracking 0.08em, enlaces con subrayado al hover; la línea de derechos incluye el crédito de las fotografías de muestra (Unsplash) mientras existan.
-- **Logotipo:** compuesto en Poppins (Logotipo para ARCHO; Logotipo-sub para INMOBILIARIA) como sustituto PROVISIONAL hasta recibir los SVG oficiales.
+- **Cápsula:** pastilla verde profundo flotante, centrada, hasta 1180px de ancho; con scroll se encoge a 980px y el logo baja de tamaño (500ms). Logo a la izquierda; enlaces de 15px en crema con subrayado dorado claro de 2px que se dibuja desde la izquierda (hover y activo); conmutador; CTA "Agenda tu cita" en pastilla crema (hover a blanco).
+- **Celular (bajo 1024px):** botón redondo de 44px (crema al 10%) con icono de dos líneas; abre un menú a pantalla completa en verde profundo con enlaces de clamp(2rem, 10vw, 2.75rem) en 700 y el CTA al pie.
+- **Pie:** hoja verde profundo de 22px, enmarcada; logo grande, lema en 15px con tracking 0.04em, enlaces de 1.125rem, línea de datos en [marcadores] y crédito de las fotos de muestra (Unsplash).
+- **Logo:** PNG oficial del cliente recoloreado sobre fondo transparente, sin vectorizar; se cambia por el SVG cuando llegue.
+
+### Conmutador Comprar | Rentar
+Pista de pastilla en crema al 10% sobre la cápsula; un indicador dorado claro se desliza bajo la opción activa (500ms, `cubic-bezier(0.22, 1, 0.36, 1)`). Activa en verde profundo, inactiva en crema (hover a blanco). Cambia el modo de todo el sitio y lo guarda en la URL (#venta / #renta).
+
+### Buttons
+- **Shape:** pastilla, alto mínimo 48px (52px en los CTA de cierre y envío).
+- **Primario:** verde profundo con texto crema 700, 28–32px de padding lateral; hover a verde medio (200ms).
+- **Pastilla crema:** sobre verde o foto, crema con texto verde profundo 700; hover a blanco.
+- **Enlace de trazo:** texto 700 con subrayado dorado claro de 2px en reposo; con el hover se dibuja encima un subrayado del color del texto (450ms).
+- Los botones llevan solo texto.
+
+### Chips
+- **Style:** pastilla de 44px, borde verde profundo al 15% sobre blanco, texto 700 de 15px; hover sube el borde al 40%.
+- **Activo:** verde profundo con texto crema. Se usan para filtros del catálogo y para contestar el formulario tocando (qué busco, tipo, canal, horario).
+
+### Cards / Containers
+- **Tarjeta de propiedad:** la foto manda (20px, 4/3, fondo crema mientras carga, zoom a 1.03 en 900ms al hover); debajo, título en Title y una línea en Marca con zona · precio · m² o sus [marcadores]. Sin caja ni borde.
+- **Paneles:** verde profundo (Misión, mapa) o crema (Visión, confirmación), 22px, 32px de padding (40–48px desde 1024px).
+- **Vacío:** borde punteado verde profundo al 25%, 22px, con salida "Ver todas".
+
+### Inputs / Fields
+- **Style:** blanco, borde verde profundo al 15%, 16px de radio, 48px de alto, placeholder en tinta suave. En el buscador, el selector es pastilla crema al 60% con valor en 700.
+- **Focus:** anillo dorado oscuro de 2px separado 3px (dorado claro dentro de piezas verdes, `sobre-verde`); los campos del formulario además oscurecen el borde a verde profundo.
+- **Error:** mensaje de 0.875rem en 700 bajo el campo, con `role="alert"`.
+
+### Mapa de Contacto
+Panel verde profundo con curvas de nivel claras (crema al 14%, cada cuarta en dorado claro al 50%) y un punto dorado claro con un anillo que late (2.2s) donde estará la oficina; debajo, los datos en [marcadores].
+
+### Confirmación
+Panel crema que entra suave; un círculo verde profundo y una palomita dorado oscuro se dibujan en un trazo (900ms, la palomita 350ms después). El aviso de que el envío aún no está conectado va como marcador visible.
+
+### Nosotros: historia con scroll
+- **Relato que se enciende:** sección anclada de 200svh (230svh en escritorio); cada palabra pasa de opacidad 14% a 100% con el avance.
+- **Hilo de latón:** una curva de 2px en dorado claro se dibuja detrás de Misión y Visión mientras se recorren; los paneles entran con 24px de subida.
+- **Lema deslizante:** las tres palabras se desplazan en direcciones opuestas (hasta ±18vw) según el scroll.
+- Con `prefers-reduced-motion` todo aparece completo y quieto.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** colgar cada pieza en el orden riel → gancho → aro → etiqueta, con la sombra de colgante en el contenedor sin máscara.
-- **Do** usar la etiqueta (28/10px) o la etiqueta grande (40/16px) para cualquier pieza nueva que contenga una propiedad, un formulario o una acción de zona.
-- **Do** reservar el dorado claro para la señal activa: coincidencia, foco sobre verde, hover de enlace, acción principal de cabecera.
-- **Do** escribir el estado de cada propiedad con un solo sello del vocabulario DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL.
-- **Do** darle a cada etiqueta del tablero una inclinación de reposo distinta entre −1.5° y +1.5°.
-- **Do** usar crema para cuerpo y blanco para títulos y navegación; sobre verde medio el texto normal va en blanco o crema.
-- **Do** pasar el foco a verde profundo dentro de superficies crema.
-- **Do** respetar `prefers-reduced-motion`: sin balanceo ni transiciones largas.
-- **Do** traer fotografía como impresión clavada con tachuela o como ventana en la etiqueta de la llave.
-- **Do** rotular toda foto de stock ("Foto de muestra" / "Muestra") y acreditarla en el pie hasta reemplazarla por la del cliente.
-- **Do** darle a cada zona su luz de lámpara detrás del contenido, colocada hacia la pieza principal de la zona.
+- **Do** usar el blanco como suelo y el verde profundo como tinta y como pieza redondeada (22px) enmarcada a 10px / 24px del borde.
+- **Do** reservar el dorado claro para la luz sobre verde: indicador, subrayado activo, rendija, punto del mapa, foco en piezas verdes.
+- **Do** usar dorado oscuro para el latón que debe verse sobre blanco: foco, check, curvas maestras.
+- **Do** escribir el texto secundario sobre blanco o crema en tinta suave.
+- **Do** mostrar todo dato pendiente como [marcador] visible en Marca, nunca inventado.
+- **Do** dejar que Comprar/Rentar cambie el contenido con la entrada suave (600ms, 14px) y guardarlo en la URL.
+- **Do** acreditar las fotos de stock en el pie mientras existan.
+- **Do** respetar `prefers-reduced-motion`: puerta abierta, scroll sin animación, todo visible.
+- **Do** variar la composición de las propiedades destacadas (una grande, las demás chicas).
 
 ### Don't:
-- **Don't** usar verde medio sobre verde profundo como borde, indicador o estado.
-- **Don't** usar dorado oscuro como texto, ni dorado claro como texto normal sobre verde medio.
-- **Don't** pintar el ojal: es un agujero recortado con máscara.
-- **Don't** apilar secciones como cajas con fondo propio; cada zona es parte del mismo tablero, delimitada por rieles.
-- **Don't** poner fotografía a sangre ni como fondo de una zona.
-- **Don't** usar hueco, canto o luz de lámpara fuera del tablero y su luz.
-- **Don't** usar Playfair en textos de más de dos o tres líneas, ni pesos distintos de 400 y 700.
-- **Don't** escribir precios, metros ni ubicaciones en las etiquetas mientras los datos sean de muestra.
-- **Don't** alterar, recolorear ni vectorizar el logo; el logotipo compuesto es provisional.
+- **Don't** agregar otro momento de movimiento fuerte: la puerta es el único; lo demás es calmo o ligado al scroll.
+- **Don't** usar kickers o antetítulos en mayúsculas sobre los títulos.
+- **Don't** resaltar una sola palabra dentro de un titular con otro color, familia o subrayado.
+- **Don't** numerar secciones o pasos con 01 / 02 / 03.
+- **Don't** armar rejillas de tarjetas idénticas como recurso de composición.
+- **Don't** rellenar superficies, botones o texto con degradados; el degradado solo existe como velo de legibilidad sobre foto y como luz de la rendija.
+- **Don't** poner iconos decorativos en los botones con texto.
+- **Don't** usar Playfair fuera de las frases de la puerta, ni pesos distintos de 400 y 700.
+- **Don't** usar dorado (claro u oscuro) como texto, ni dorado claro como indicador sobre blanco (2.59:1).
+- **Don't** usar verde medio como borde o indicador sobre verde profundo (1.66:1).
+- **Don't** deformar, rotar, reordenar ni vectorizar el logo; solo se usan las versiones blanca y verde del PNG oficial, provisionales hasta el SVG.
