@@ -1,7 +1,7 @@
 /*
  * source(none): Tailwind no detecta archivos por su cuenta.
  * Solo escanea lo que se declara con @source, así /referencia,
- * /docs y .claude quedan fuera del escaneo.
+ * /docs, .claude y los bocetos quedan fuera.
  */
 @import 'tailwindcss' source(none);
 
@@ -10,80 +10,81 @@
 
 /*
  * Tokens de ARCHO Inmobiliaria.
- * Paleta oficial del brandbook (página "Colorimetría") + un derivado documentado.
- * Detalle y contrastes WCAG en docs/TOKENS.md.
+ * Paleta oficial del brandbook + derivado documentado (crema).
+ * Mundo: fondo blanco; verde profundo para tinta y superficies de marca;
+ * dorado como acento. Contrastes en docs/TOKENS.md.
  */
 @theme {
-  /* Sin paleta por defecto de Tailwind: solo existen los colores de marca. */
   --color-*: initial;
 
   /* Oficiales (brandbook) */
-  --color-verde-profundo: #05381e; /* fondo principal */
-  --color-verde-medio: #195c3a; /* fondo alterno */
-  --color-dorado-oscuro: #926e30; /* acento */
-  --color-dorado-claro: #bf9c5a; /* acento claro / texto destacado sobre verde */
-  --color-blanco: #ffffff; /* texto sobre verde (así en todas las aplicaciones) */
+  --color-verde-profundo: #05381e;
+  --color-verde-medio: #195c3a;
+  --color-dorado-oscuro: #926e30;
+  --color-dorado-claro: #bf9c5a;
+  --color-blanco: #ffffff;
 
-  /* Derivado, NO oficial (aprobado 2026-11-04 como color de cuerpo):
-     crema cálido para párrafos sobre verde. Títulos y navegación en blanco.
-     Baja el brillo del blanco puro sin perder AAA (11.22:1 y 6.78:1). */
+  /* Derivado, NO oficial (aprobado): crema para superficies cálidas y texto sobre verde. */
   --color-crema: #f3ecdd;
 
-  /* Tipografía: Poppins para títulos y cuerpo; Playfair para textos destacados. */
+  /* Tinta secundaria sobre blanco: verde medio aclarado, 7.4:1 sobre blanco. */
+  --color-tinta-suave: #2f5a43;
+
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Playfair Display', ui-serif, Georgia, serif;
 
   --font-weight-normal: 400;
   --font-weight-bold: 700;
 
-  /* Balanceo corto de una etiqueta que se toca (gira desde el gancho). */
-  --animate-balanceo: balanceo 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-puerta: cubic-bezier(0.65, 0, 0.2, 1);
 
-  @keyframes balanceo {
-    0%,
-    100% {
-      transform: rotate(0deg);
+  --animate-respira: respira 4s ease-in-out infinite;
+  --animate-destello: destello 1.6s var(--ease-salida);
+  --animate-latido: latido 2.2s var(--ease-salida) infinite;
+
+  @keyframes respira {
+    50% {
+      opacity: 0.5;
     }
-    25% {
-      transform: rotate(2deg);
+  }
+  @keyframes destello {
+    20% {
+      opacity: 1;
+      box-shadow: 0 0 40px 10px rgb(191 156 90 / 0.9);
     }
-    55% {
-      transform: rotate(-1.2deg);
+  }
+  @keyframes latido {
+    from {
+      transform: scale(0.5);
+      opacity: 0.9;
     }
-    80% {
-      transform: rotate(0.4deg);
+    to {
+      transform: scale(2.4);
+      opacity: 0;
     }
   }
 }
 
 @layer base {
   html {
-    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-verde-medio) var(--color-blanco);
   }
 
   body {
-    @apply tablero font-sans text-crema antialiased;
+    @apply bg-blanco font-sans text-verde-profundo antialiased;
     min-height: 100dvh;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply text-blanco;
+    overflow-x: hidden;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-dorado-claro);
+    outline: 2px solid var(--color-dorado-oscuro);
     outline-offset: 3px;
   }
 
-  /* Sobre crema el dorado claro no llega a 3:1; el foco pasa a verde. */
-  .sobre-crema :focus-visible {
-    outline-color: var(--color-verde-profundo);
+  .sobre-verde :focus-visible {
+    outline-color: var(--color-dorado-claro);
   }
 
   ::selection {
@@ -91,18 +92,14 @@
     color: var(--color-verde-profundo);
   }
 
-  html {
-    scrollbar-color: var(--color-verde-medio) var(--color-verde-profundo);
-    caret-color: var(--color-dorado-claro);
-  }
-
-  .sobre-crema {
-    caret-color: var(--color-verde-profundo);
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-dorado-oscuro);
   }
 
   a {
-    text-underline-offset: 0.25em;
-    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -117,109 +114,51 @@
   }
 }
 
-/*
- * Mundo: el tablero de llaves.
- * Una sola forma —la etiqueta de llavero— repetida a todas las escalas.
- */
-
-/* Etiqueta: esquinas superiores redondas y un ojal perforado de verdad
-   (máscara), así se ve el tablero a través del agujero. */
-@utility etiqueta {
-  --ojal-y: 0.875rem;
-  --ojal-r: 0.4375rem;
-  border-radius: 1.75rem 1.75rem 0.625rem 0.625rem;
-  -webkit-mask: radial-gradient(circle at var(--ojal-x, 50%) var(--ojal-y), #0000 var(--ojal-r), #000 calc(var(--ojal-r) + 0.5px));
-  mask: radial-gradient(circle at var(--ojal-x, 50%) var(--ojal-y), #0000 var(--ojal-r), #000 calc(var(--ojal-r) + 0.5px));
+/* Marcador visible para datos que el cliente aún no entrega. */
+@utility marca {
+  color: var(--color-tinta-suave);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
 }
 
-@utility etiqueta-grande {
-  --ojal-y: 1.25rem;
-  --ojal-r: 0.625rem;
-  border-radius: 2.5rem 2.5rem 1rem 1rem;
-}
-
-/* La sombra va en un contenedor sin máscara: la máscara la recortaría. */
-@utility colgante {
-  filter: drop-shadow(0 0.75rem 1rem rgb(1 22 11 / 0.55)) drop-shadow(0 0.125rem 0.25rem rgb(1 22 11 / 0.4));
-}
-
-/* Tablero perforado (pegboard): la superficie de TODA la página.
-   Cada perforación es un hoyo real: núcleo oscuro y, abajo, el canto
-   interior que recibe la luz de arriba. Encima, el grano leve de un
-   tablero pintado. */
-@utility tablero {
-  background-color: var(--color-verde-profundo);
-  background-image:
-    radial-gradient(circle at 50% 50%, #01170c 0 0.15rem, transparent 0.18rem),
-    radial-gradient(circle at 50% calc(50% + 1.5px), rgb(46 125 84 / 0.85) 0 0.18rem, transparent 0.21rem),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size:
-    1.75rem 1.75rem,
-    1.75rem 1.75rem,
-    180px 180px;
-  background-position:
-    0.875rem 0.875rem,
-    0.875rem 0.875rem,
-    0 0;
-}
-
-/* Luz de lámpara sobre una zona del tablero: un charco de luz que se apaga
-   antes de llegar a los bordes de la sección (sin cortes entre zonas).
-   Va detrás del contenido. */
-@utility luz {
+/* Enlace de la casa: subrayado dorado que se dibuja. */
+@utility enlace-trazo {
   position: relative;
-  isolation: isolate;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse var(--luz-w, 55%) 60% at var(--luz-x, 50%) var(--luz-y, 45%),
-      rgb(70 150 104 / 0.3),
-      transparent 70%
-    );
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat,
+    linear-gradient(var(--color-dorado-claro), var(--color-dorado-claro)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.45s var(--ease-salida);
+  padding-bottom: 4px;
+  &:hover {
+    background-size:
+      100% 2px,
+      100% 2px;
   }
 }
 
-/* Lámina de papel (la superficie que se toca): brillo leve de arriba abajo. */
-@utility lamina {
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 45%, rgb(1 22 11 / 0.08));
+/* Entrada suave de contenido que cambia (al alternar Comprar / Rentar). */
+@utility aparece {
+  animation: aparece 0.6s var(--ease-salida);
 }
 
-/* Riel de madera pintada que divide zonas del tablero. */
-@utility riel {
-  height: 0.875rem;
-  background: var(--color-verde-medio);
-  /* Sombra con dispersión negativa: no se derrama por los extremos, así
-     los tramos contiguos se leen como un solo riel. */
-  box-shadow:
-    0 0.5rem 0.5rem -0.375rem rgb(1 22 11 / 0.6),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
-/* Estado rotulado sobre la etiqueta (DISPONIBLE · APARTADA · VENDIDA · PROVISIONAL). */
-@utility sello {
-  display: inline-block;
-  border: 1px solid currentColor;
-  border-radius: 0.25rem;
-  padding: 0.125rem 0.4rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
+/* Palomita de confirmación que se dibuja (un solo trazo). */
+.trazo-check {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: trazo 0.9s var(--ease-salida) forwards;
 }
-
-/* Letrero colgado: dos ojillos perforados donde entran las puntas de los ganchos. */
-@utility letrero {
-  -webkit-mask:
-    radial-gradient(circle at 3.34375rem 0.625rem, #0000 0.3125rem, #000 0.34375rem),
-    radial-gradient(circle at calc(100% - 2.90625rem) 0.625rem, #0000 0.3125rem, #000 0.34375rem);
-  -webkit-mask-composite: source-in;
-  mask:
-    radial-gradient(circle at 3.34375rem 0.625rem, #0000 0.3125rem, #000 0.34375rem),
-    radial-gradient(circle at calc(100% - 2.90625rem) 0.625rem, #0000 0.3125rem, #000 0.34375rem);
-  mask-composite: intersect;
+.trazo-check-2 {
+  animation-delay: 0.35s;
+}
+@keyframes trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
