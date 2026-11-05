@@ -12,6 +12,40 @@ const enlaces = [
 const anio = new Date().getFullYear()
 
 /*
+ * Sitio matriz de ARCHO. ARCHO Inmobiliaria vive en un subdominio de
+ * archo.com.mx, así que siempre hay forma de volver. Confirmar la URL final.
+ */
+const SITIO_ARCHO = 'https://archo.com.mx'
+
+function Flecha() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="shrink-0">
+      <path d="M13 8H3M7 3.5 2.5 8 7 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function VolverArcho({ className = '', corto = false }: { className?: string; corto?: boolean }) {
+  return (
+    <a
+      href={SITIO_ARCHO}
+      aria-label="Volver al sitio de ARCHO"
+      className={`min-h-11 items-center gap-2 whitespace-nowrap transition-colors ${className}`}
+    >
+      <Flecha />
+      {corto ? (
+        <>
+          <span className="xl:hidden">ARCHO</span>
+          <span className="hidden xl:inline">Volver a ARCHO</span>
+        </>
+      ) : (
+        'Volver a ARCHO'
+      )}
+    </a>
+  )
+}
+
+/*
  * Logo oficial (PNG del cliente recoloreado, fondo transparente, sin
  * vectorizar). Se cambia por el SVG cuando llegue.
  */
@@ -109,12 +143,13 @@ function Menu() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto">
+        <VolverArcho corto className="ml-auto hidden rounded-full px-3 text-sm text-crema/80 hover:bg-crema/10 hover:text-blanco lg:inline-flex" />
+        <div className="ml-auto lg:ml-0">
           <Conmutador />
         </div>
         <Link
           to="/contacto"
-          className="hidden min-h-11 items-center rounded-full bg-crema px-5 text-sm font-bold text-verde-profundo transition-colors hover:bg-blanco lg:inline-flex"
+          className="hidden min-h-11 items-center rounded-full bg-crema px-5 text-sm font-bold whitespace-nowrap text-verde-profundo transition-colors hover:bg-blanco lg:inline-flex"
         >
           Agenda tu cita
         </Link>
@@ -154,7 +189,8 @@ function Menu() {
             </svg>
           </button>
         </div>
-        <nav aria-label="Principal" className="mt-[10vh]">
+        <VolverArcho className="mt-6 inline-flex self-start rounded-full bg-crema/10 px-4 text-[15px]" />
+        <nav aria-label="Principal" className="mt-[7vh]">
           <ul>
             <li>
               <Link to="/" className="block py-2 text-[clamp(2rem,10vw,2.75rem)] font-bold">
@@ -188,6 +224,7 @@ function Pie() {
         <div>
           <Logo className="h-14 lg:h-20" />
           <p className="mt-5 text-[15px] tracking-[0.04em]">Calidad · Compromiso · Confianza</p>
+          <VolverArcho className="mt-6 inline-flex rounded-full border border-crema/25 px-4 text-[15px] hover:border-crema/60 hover:text-blanco" />
         </div>
         <ul className="flex flex-col gap-1 lg:items-end">
           {enlaces.map((e) => (
