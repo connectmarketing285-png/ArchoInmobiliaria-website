@@ -10,15 +10,18 @@ const enlaces = [
 const anio = new Date().getFullYear()
 
 /*
- * Logotipo PROVISIONAL compuesto en Poppins (variante del brandbook sin símbolo).
- * Se reemplaza por el SVG oficial cuando la diseñadora lo entregue.
+ * Logo oficial (PNG entregado por el cliente, recoloreado a blanco/verde con
+ * fondo transparente, sin vectorizar). Se cambia por el SVG cuando llegue.
  */
-function Logotipo() {
+function Logotipo({ alto = 'h-9 lg:h-10' }: { alto?: string }) {
   return (
-    <span className="flex flex-col leading-none text-blanco">
-      <span className="text-[1.375rem] font-bold tracking-[0.02em]">ARCHO</span>
-      <span className="mt-0.5 text-[0.625rem] tracking-[0.24em]">INMOBILIARIA</span>
-    </span>
+    <img
+      src="/logo/archo-inmobiliaria-blanco.png"
+      alt="ARCHO Inmobiliaria"
+      width={912}
+      height={272}
+      className={`block w-auto ${alto}`}
+    />
   )
 }
 
@@ -63,7 +66,7 @@ export function Layout() {
 
       <header className="relative z-40 bg-verde-profundo">
         <nav aria-label="Principal" className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3 lg:py-4">
-          <Link to="/" aria-label="ARCHO Inmobiliaria, inicio" className="mr-auto flex min-h-11 items-center">
+          <Link to="/" aria-label="ARCHO Inmobiliaria, inicio" className="mr-auto flex min-h-11 shrink-0 items-center">
             <Logotipo />
           </Link>
 
@@ -125,7 +128,7 @@ export function Layout() {
         <div className="riel" />
         <div className="mx-auto grid max-w-6xl gap-8 px-5 pt-12 pb-10 md:grid-cols-[1fr_auto]">
           <div>
-            <Logotipo />
+            <Logotipo alto="h-12" />
             <p className="mt-4 text-sm tracking-[0.08em]">Calidad · Compromiso · Confianza</p>
           </div>
           <ul className="flex flex-wrap gap-x-6 md:justify-end">

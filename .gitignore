@@ -28,3 +28,6 @@ dist-ssr
 
 # Capturas de revisión de Impeccable (se regeneran)
 /.impeccable/review
+
+# Bocetos de exploración (no se publican)
+/public/_bocetos
