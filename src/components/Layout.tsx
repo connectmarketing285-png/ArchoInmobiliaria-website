@@ -70,7 +70,7 @@ function Conmutador() {
       type="button"
       aria-pressed={modo === m}
       onClick={() => cambiar(m)}
-      className={`relative z-10 min-h-10 px-3 text-[13px] font-bold transition-colors duration-300 lg:px-4 lg:text-sm ${
+      className={`relative z-10 min-h-10 px-3 text-[13px] font-bold whitespace-nowrap transition-colors duration-300 lg:px-4 lg:text-sm ${
         modo === m ? 'text-verde-profundo' : 'text-crema hover:text-blanco'
       }`}
     >
@@ -78,7 +78,7 @@ function Conmutador() {
     </button>
   )
   return (
-    <div role="group" aria-label="Qué buscas" className="relative grid grid-cols-2 rounded-full bg-crema/10 p-1">
+    <div role="group" aria-label="Qué buscas" className="relative grid shrink-0 grid-cols-2 rounded-full bg-crema/10 p-1">
       <span
         aria-hidden="true"
         className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-dorado-claro transition-transform duration-500 ease-salida ${
@@ -118,7 +118,7 @@ function Menu() {
         <Link to="/" aria-label="ARCHO Inmobiliaria, inicio" className="flex min-h-11 shrink-0 items-center">
           <Logo className={`transition-[height] duration-500 ${compacto ? 'h-6 lg:h-7' : 'h-7 lg:h-9'}`} />
         </Link>
-        <nav aria-label="Principal" className="ml-3 hidden lg:block">
+        <nav aria-label="Principal" className="ml-3 hidden min-w-0 lg:block">
           <ul className="flex">
             {enlaces.map((e) => (
               <li key={e.to}>
@@ -144,13 +144,13 @@ function Menu() {
             ))}
           </ul>
         </nav>
-        <VolverArcho corto className="ml-auto hidden rounded-full px-3 text-sm text-crema/80 hover:bg-crema/10 hover:text-blanco lg:inline-flex" />
-        <div className="ml-auto lg:ml-0">
+        <VolverArcho corto className="ml-auto hidden shrink-0 rounded-full px-3 text-sm text-crema/80 hover:bg-crema/10 hover:text-blanco xl:inline-flex" />
+        <div className="ml-auto shrink-0 lg:ml-0">
           <Conmutador />
         </div>
         <Link
           to="/contacto"
-          className="hidden min-h-11 items-center rounded-full bg-crema px-5 text-sm font-bold whitespace-nowrap text-verde-profundo transition-colors hover:bg-blanco lg:inline-flex"
+          className="hidden min-h-11 shrink-0 items-center rounded-full bg-crema px-5 text-sm font-bold whitespace-nowrap text-verde-profundo transition-colors hover:bg-blanco lg:inline-flex"
         >
           Agenda tu cita
         </Link>

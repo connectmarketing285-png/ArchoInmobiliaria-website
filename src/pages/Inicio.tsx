@@ -8,6 +8,14 @@ import { useModo } from '../modo'
 
 const propiedades = obtenerPropiedades()
 
+/* Resumen del proceso de /vender: cuatro pasos, una línea cada uno. */
+const PASOS_VENTA = [
+  'Nos cuentas de tu propiedad',
+  'La valuamos sin costo',
+  'La publicamos y la mostramos',
+  'Te acompañamos hasta la firma',
+]
+
 export function Inicio() {
   const { modo } = useModo()
   const lista = propiedades.filter((p) => p.operacion === modo)
@@ -62,6 +70,61 @@ export function Inicio() {
           </div>
         </section>
       </div>
+
+
+      {/* Prospección: el otro visitante, el que viene a ofrecer su propiedad. */}
+      <section className="px-2.5 lg:px-6">
+        <div className="sobre-verde relative isolate overflow-hidden rounded-[22px] bg-verde-profundo px-5 py-16 text-crema lg:px-14 lg:py-24">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 300"
+            className="absolute inset-0 -z-10 size-full opacity-50"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            {Array.from({ length: 10 }, (_, k) => {
+              const r = 26 + k * 22
+              let d = ''
+              for (let i = 0; i <= 90; i++) {
+                const t = (i / 90) * Math.PI * 2
+                const rr = r * (1 + 0.1 * Math.sin(3 * t + k * 0.5) + 0.05 * Math.sin(5 * t - k * 0.3))
+                d += `${i ? 'L' : 'M'}${(330 + rr * Math.cos(t)).toFixed(1)} ${(150 + rr * Math.sin(t) * 0.85).toFixed(1)}`
+              }
+              return <path key={k} d={`${d}Z`} fill="none" stroke={k % 4 === 3 ? 'rgb(191 156 90 / 0.45)' : 'rgb(243 236 221 / 0.12)'} />
+            })}
+          </svg>
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="font-display text-lg font-bold text-dorado-claro">¿Del otro lado?</p>
+              <h2 className="mt-3 max-w-[18ch] text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.08] font-bold text-blanco">
+                Si lo que tienes es una propiedad, te decimos cuánto vale
+              </h2>
+              <p className="mt-5 max-w-[44ch] text-lg text-crema/85">
+                Cuéntanos de ella en unos minutos. La valuación no tiene costo ni te compromete a nada, y nosotros nos
+                encargamos de las fotos, la difusión y las visitas.
+              </p>
+              <Link
+                to="/vender"
+                className="mt-8 inline-flex min-h-13 items-center rounded-full bg-crema px-7 text-lg font-bold text-verde-profundo transition-colors hover:bg-blanco"
+              >
+                Solicitar valuación
+              </Link>
+            </div>
+            <ol className="grid gap-5">
+              {PASOS_VENTA.map((paso, i) => (
+                <li key={paso} className="grid grid-cols-[auto_1fr] items-center gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border border-dorado-claro/50 font-display text-lg font-bold text-dorado-claro"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="text-[17px]">{paso}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
       {/* Locales: la foto manda. */}
       <section className="px-2.5 lg:px-6">
