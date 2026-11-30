@@ -5,6 +5,7 @@ import type { Operacion } from '../data/propiedades'
 
 const enlaces = [
   { to: '/propiedades', label: 'Propiedades' },
+  { to: '/vender', label: 'Vender' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]

@@ -4,27 +4,47 @@ import { unsplash, type Operacion } from '../data/propiedades'
 import { useModo } from '../modo'
 
 /*
- * La puerta dividida: el hero. Dos hojas, Comprar y Rentar; la activa es
- * más grande. Al entrar, la puerta aparece cerrada (verde, tiradores de
- * latón, el símbolo sobre la rendija) y se abre: el momento fuerte del
- * sitio, una vez por carga de página. Elegir una hoja la abre a pantalla completa y
- * deja la otra como pestaña para volver.
+ * La puerta dividida: el hero. Tres hojas, Comprar, Rentar y Vender; la
+ * activa es más grande. Al entrar, la puerta aparece cerrada (verde,
+ * tiradores de latón, el símbolo sobre la rendija central) y se abre: el
+ * momento fuerte del sitio, una vez por carga de página. Elegir una hoja la
+ * abre y deja las otras como pestañas para volver.
+ *
+ * Comprar y Rentar cambian el modo del catálogo; Vender no es un modo, es
+ * un destino: lleva al cuestionario de prospección en /vender.
+ *
+ * PENDIENTES de la hoja de Vender: la frase no viene del brandbook (las
+ * otras dos sí) y la foto es la de una propiedad de muestra. Confirmar
+ * ambas con el cliente.
  */
 
-const HOJAS: Record<Operacion, { nombre: string; frase: string; accion: string; foto: string }> = {
+type Hoja = Operacion | 'vender'
+
+const HOJAS: Record<Hoja, { nombre: string; frase: string; accion: string; destino: string; foto: string }> = {
   venta: {
     nombre: 'Comprar',
     frase: 'Aquí comienzan tus nuevas historias',
     accion: 'Ver casas y locales en venta',
+    destino: '/propiedades#venta',
     foto: '1706931176451-ff99d4357d2e',
   },
   renta: {
     nombre: 'Rentar',
     frase: 'Tu siguiente paso está a la vuelta de la esquina',
     accion: 'Ver propiedades en renta',
+    destino: '/propiedades#renta',
     foto: '1772797583328-f83bc3f94f80',
   },
+  vender: {
+    nombre: 'Vender',
+    frase: 'Tu propiedad, en las manos correctas',
+    accion: 'Solicitar valuación',
+    destino: '/vender',
+    foto: '1691819989685-ea30761390bf',
+  },
 }
+
+const ORDEN: Hoja[] = ['venta', 'renta', 'vender']
 
 const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -34,12 +54,21 @@ let yaSeAbrio = false
 
 export function Puerta() {
   const { modo, cambiar } = useModo()
+  const [vendiendo, setVendiendo] = useState(false)
+  const [modoPrevio, setModoPrevio] = useState<Operacion>(modo)
   const [elegido, setElegido] = useState(false)
   const [abierta, setAbierta] = useState(() => reducido() || yaSeAbrio)
   const [abriendo, setAbriendo] = useState(false)
   const raiz = useRef<HTMLElement>(null)
-  const rendija = useRef<HTMLSpanElement>(null)
   const emblema = useRef<HTMLSpanElement>(null)
+
+  // Cambiar Comprar/Rentar desde el menú o el buscador también mueve el hero:
+  // se ajusta durante el render, sin efecto de por medio.
+  if (modo !== modoPrevio) {
+    setModoPrevio(modo)
+    setVendiendo(false)
+  }
+  const foco: Hoja = vendiendo ? 'vender' : modo
 
   useEffect(() => {
     if (abierta) return
@@ -51,44 +80,39 @@ export function Puerta() {
     return () => clearTimeout(t)
   }, [abierta])
 
-  // El símbolo se centra sobre la rendija (las hojas no miden lo mismo).
+  // El símbolo se centra en la puerta completa.
   useLayoutEffect(() => {
     const ubicar = () => {
-      const r = rendija.current
       const e = emblema.current
-      if (!r || !e) return
-      if (window.innerWidth >= 1024) {
-        e.style.left = `${r.offsetLeft + r.offsetWidth / 2}px`
-        e.style.top = '50%'
-      } else {
-        e.style.left = '50%'
-        e.style.top = `${r.offsetTop + r.offsetHeight / 2}px`
-      }
+      if (!e) return
+      e.style.left = '50%'
+      e.style.top = '50%'
     }
     ubicar()
     window.addEventListener('resize', ubicar)
     return () => window.removeEventListener('resize', ubicar)
   }, [abierta])
 
-  const elegir = (m: Operacion) => {
-    cambiar(m)
+  const elegir = (h: Hoja) => {
+    if (h === 'vender') setVendiendo(true)
+    else cambiar(h)
     setElegido(true)
   }
 
   return (
     <section
       ref={raiz}
-      aria-label="Qué buscas: comprar o rentar"
+      aria-label="Qué quieres hacer: comprar, rentar o vender"
       className="relative flex h-svh min-h-[560px] flex-col p-2.5 pt-[84px] lg:flex-row lg:p-6 lg:pt-24"
     >
-      {(['venta', 'renta'] as Operacion[]).map((m, i) => {
+      {ORDEN.map((m, i) => {
         const h = HOJAS[m]
-        const activa = modo === m
+        const activa = foco === m
         const plegada = elegido && !activa
         return (
           <div key={m} className="contents">
-            {i === 1 && (
-              <span ref={rendija} aria-hidden="true" className="relative shrink-0 basis-3 lg:basis-3.5">
+            {i > 0 && (
+              <span aria-hidden="true" className="relative shrink-0 basis-3 lg:basis-3.5">
                 <span
                   className={`absolute top-1/2 right-[10%] left-[10%] h-0.5 -translate-y-1/2 bg-[linear-gradient(90deg,transparent,var(--color-dorado-claro),transparent)] shadow-[0_0_16px_3px_rgb(191_156_90/0.55)] lg:inset-y-[10%] lg:right-auto lg:left-1/2 lg:h-auto lg:w-0.5 lg:-translate-x-1/2 lg:translate-y-0 lg:bg-[linear-gradient(180deg,transparent,var(--color-dorado-claro),transparent)] ${
                     abriendo ? 'animate-destello' : 'animate-respira'
@@ -124,21 +148,21 @@ export function Puerta() {
                 }`}
               >
                 {plegada && <span className="text-[15px]">¿Prefieres</span>}
-                <span className={`font-bold text-blanco ${plegada ? 'text-lg' : 'text-[clamp(2.25rem,7vw,5rem)] leading-none'}`}>
+                <span className={`font-bold text-blanco ${plegada ? 'text-lg' : 'text-[clamp(2rem,6vw,4.5rem)] leading-none'}`}>
                   {h.nombre}
                   {plegada && '?'}
                 </span>
                 {!plegada && (
                   <>
                     <span
-                      className={`mt-2.5 max-w-[22ch] font-display text-[clamp(1.15rem,2.4vw,1.75rem)] leading-tight font-bold transition-all duration-500 ease-salida ${
+                      className={`mt-2.5 max-w-[22ch] font-display text-[clamp(1.05rem,2.1vw,1.6rem)] leading-tight font-bold transition-all duration-500 ease-salida ${
                         activa ? 'translate-y-0 opacity-100 delay-150' : 'translate-y-2 opacity-0'
                       }`}
                     >
                       {h.frase}
                     </span>
                     <Link
-                      to={`/propiedades#${m}`}
+                      to={h.destino}
                       tabIndex={activa ? 0 : -1}
                       className={`pointer-events-auto mt-5 inline-flex min-h-12 items-center rounded-full bg-crema px-6 font-bold text-verde-profundo transition-[opacity,background-color] duration-500 hover:bg-blanco ${
                         activa ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
@@ -154,14 +178,18 @@ export function Puerta() {
               <span
                 aria-hidden="true"
                 className={`absolute inset-0 z-[3] bg-verde-profundo transition-transform duration-[1400ms] ease-puerta ${
-                  abierta ? (m === 'venta' ? '-translate-y-[101%] lg:-translate-x-[101%] lg:translate-y-0' : 'translate-y-[101%] lg:translate-x-[101%] lg:translate-y-0') : ''
+                  abierta
+                    ? i === ORDEN.length - 1
+                      ? 'translate-y-[101%] lg:translate-x-[101%] lg:translate-y-0'
+                      : '-translate-y-[101%] lg:-translate-x-[101%] lg:translate-y-0'
+                    : ''
                 }`}
               >
                 <span
                   className={`absolute rounded-full bg-dorado-claro shadow-[0_0_12px_rgb(191_156_90/0.5)] ${
-                    m === 'venta'
-                      ? 'bottom-5 left-[calc(50%-36px)] h-1.5 w-[72px] lg:top-[calc(50%-36px)] lg:right-5 lg:bottom-auto lg:left-auto lg:h-[72px] lg:w-1.5'
-                      : 'top-5 left-[calc(50%-36px)] h-1.5 w-[72px] lg:top-[calc(50%-36px)] lg:left-5 lg:h-[72px] lg:w-1.5'
+                    i === ORDEN.length - 1
+                      ? 'top-5 left-[calc(50%-36px)] h-1.5 w-[72px] lg:top-[calc(50%-36px)] lg:left-5 lg:h-[72px] lg:w-1.5'
+                      : 'bottom-5 left-[calc(50%-36px)] h-1.5 w-[72px] lg:top-[calc(50%-36px)] lg:right-5 lg:bottom-auto lg:left-auto lg:h-[72px] lg:w-1.5'
                   }`}
                 />
               </span>

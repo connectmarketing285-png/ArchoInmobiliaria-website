@@ -1,4 +1,5 @@
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
+import { Campo, Grupo, campo } from '../components/campos'
 import { FondoTopo } from '../components/FondoTopo'
 import { TIPOS, type Operacion, type Tipo } from '../data/propiedades'
 import { useModo } from '../modo'
@@ -18,64 +19,6 @@ type Canal = 'whatsapp' | 'llamada' | 'correo'
 
 const MOMENTOS: Record<Momento, string> = { manana: 'Mañana', tarde: 'Tarde', noche: 'Noche' }
 const CANALES: Record<Canal, string> = { whatsapp: 'WhatsApp', llamada: 'Llamada', correo: 'Correo' }
-
-function Grupo<T extends string>({
-  titulo,
-  opciones,
-  valor,
-  onCambio,
-}: {
-  titulo: string
-  opciones: Record<T, string>
-  valor: T
-  onCambio: (v: T) => void
-}) {
-  const id = useId()
-  return (
-    <fieldset>
-      <legend id={id} className="text-[15px] font-bold">
-        {titulo}
-      </legend>
-      <div className="mt-2.5 flex flex-wrap gap-2">
-        {(Object.keys(opciones) as T[]).map((k) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={valor === k}
-            onClick={() => onCambio(k)}
-            className={`min-h-11 rounded-full border px-4 text-[15px] font-bold transition-colors duration-200 ${
-              valor === k
-                ? 'border-verde-profundo bg-verde-profundo text-crema'
-                : 'border-verde-profundo/15 bg-blanco hover:border-verde-profundo/40'
-            }`}
-          >
-            {opciones[k]}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
-function Campo({ etiqueta, error, children }: { etiqueta: string; error?: string; children: (id: string) => ReactNode }) {
-  const id = useId()
-  return (
-    <div>
-      <label htmlFor={id} className="text-[15px] font-bold">
-        {etiqueta}
-      </label>
-      <div className="mt-2">{children(id)}</div>
-      {error && (
-        <p role="alert" className="mt-1.5 text-sm font-bold text-[#9b2c1f]">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
-
-const campo =
-  'w-full min-h-12 rounded-2xl border border-verde-profundo/15 bg-blanco px-4 text-base transition-colors placeholder:text-tinta-suave focus:border-verde-profundo focus:outline-none'
 
 function Formulario() {
   const { modo, cambiar } = useModo()
