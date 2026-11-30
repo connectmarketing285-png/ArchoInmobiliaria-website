@@ -144,7 +144,9 @@ function Menu() {
             ))}
           </ul>
         </nav>
-        <VolverArcho corto className="ml-auto hidden shrink-0 rounded-full px-3 text-sm text-crema/80 hover:bg-crema/10 hover:text-blanco xl:inline-flex" />
+        {!compacto && (
+          <VolverArcho corto className="ml-auto hidden shrink-0 rounded-full px-3 text-sm text-crema/80 hover:bg-crema/10 hover:text-blanco xl:inline-flex" />
+        )}
         <div className="ml-auto shrink-0 lg:ml-0">
           <Conmutador />
         </div>

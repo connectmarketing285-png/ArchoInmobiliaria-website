@@ -44,7 +44,17 @@ const HOJAS: Record<Hoja, { nombre: string; frase: string; accion: string; desti
   },
 }
 
-const ORDEN: Hoja[] = ['venta', 'renta', 'vender']
+/*
+ * Vender va al centro y es la hoja destacada al entrar: captar propiedades
+ * es la prioridad del cliente. Si la URL trae #venta o #renta (un enlace
+ * compartido, o volver desde el catálogo) se respeta esa elección.
+ */
+const ORDEN: Hoja[] = ['venta', 'vender', 'renta']
+
+const arrancaEnVender = () => {
+  const h = window.location.hash
+  return h !== '#venta' && h !== '#renta'
+}
 
 const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -54,7 +64,7 @@ let yaSeAbrio = false
 
 export function Puerta() {
   const { modo, cambiar } = useModo()
-  const [vendiendo, setVendiendo] = useState(false)
+  const [vendiendo, setVendiendo] = useState(arrancaEnVender)
   const [modoPrevio, setModoPrevio] = useState<Operacion>(modo)
   const [elegido, setElegido] = useState(false)
   const [abierta, setAbierta] = useState(() => reducido() || yaSeAbrio)
@@ -128,7 +138,7 @@ export function Puerta() {
               <img
                 src={unsplash(h.foto, 1800)}
                 alt=""
-                fetchPriority={m === 'venta' ? 'high' : 'auto'}
+                fetchPriority={m === 'vender' ? 'high' : 'auto'}
                 className={`absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-salida ${activa ? 'scale-100' : 'scale-[1.08]'}`}
               />
               <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(5_56_30/0.05)_30%,rgb(5_56_30/0.9)_100%)]" />
@@ -148,7 +158,15 @@ export function Puerta() {
                 }`}
               >
                 {plegada && <span className="text-[15px]">¿Prefieres</span>}
-                <span className={`font-bold text-blanco ${plegada ? 'text-lg' : 'text-[clamp(2rem,6vw,4.5rem)] leading-none'}`}>
+                <span
+                  className={`font-bold text-blanco transition-[font-size] duration-[850ms] ease-salida ${
+                    plegada
+                      ? 'text-lg'
+                      : activa
+                        ? 'text-[clamp(2rem,5.5vw,4.5rem)] leading-none'
+                        : 'text-[clamp(1.5rem,2.6vw,2.5rem)] leading-none'
+                  }`}
+                >
                   {h.nombre}
                   {plegada && '?'}
                 </span>
