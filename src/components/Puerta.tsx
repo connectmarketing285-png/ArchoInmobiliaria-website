@@ -142,14 +142,19 @@ export function Puerta() {
                 className={`absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-salida ${activa ? 'scale-100' : 'scale-[1.08]'}`}
               />
               <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(5_56_30/0.05)_30%,rgb(5_56_30/0.9)_100%)]" />
-              {/* Toda la hoja elige; el botón de acción va encima. */}
-              <button
-                type="button"
-                aria-pressed={activa}
-                aria-label={h.nombre}
-                onClick={() => elegir(m)}
-                className="absolute inset-0 z-[1] cursor-pointer"
-              />
+              {/* Comprar y Rentar eligen el modo; Vender va directo al
+                  cuestionario, porque su única acción es esa. */}
+              {m === 'vender' ? (
+                <Link to={h.destino} aria-label={h.accion} className="absolute inset-0 z-[1]" />
+              ) : (
+                <button
+                  type="button"
+                  aria-pressed={activa}
+                  aria-label={h.nombre}
+                  onClick={() => elegir(m)}
+                  className="absolute inset-0 z-[1] cursor-pointer"
+                />
+              )}
               <div
                 className={`pointer-events-none relative z-[2] flex flex-col items-start transition-opacity duration-500 ${abierta ? 'opacity-100 delay-[900ms]' : 'opacity-0'} ${
                   plegada
@@ -171,24 +176,27 @@ export function Puerta() {
                   {plegada && '?'}
                 </span>
                 {!plegada && (
-                  <>
-                    <span
-                      className={`mt-2.5 max-w-[22ch] font-display text-[clamp(1.05rem,2.1vw,1.6rem)] leading-tight font-bold transition-all duration-500 ease-salida ${
-                        activa ? 'translate-y-0 opacity-100 delay-150' : 'translate-y-2 opacity-0'
-                      }`}
-                    >
-                      {h.frase}
-                    </span>
-                    <Link
-                      to={h.destino}
-                      tabIndex={activa ? 0 : -1}
-                      className={`pointer-events-auto mt-5 inline-flex min-h-12 items-center rounded-full bg-crema px-6 font-bold text-verde-profundo transition-[opacity,background-color] duration-500 hover:bg-blanco ${
-                        activa ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
-                      }`}
-                    >
-                      {h.accion}
-                    </Link>
-                  </>
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-[850ms] ease-salida ${
+                      activa ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="flex min-h-0 flex-col items-start overflow-hidden">
+                      <span className="mt-2.5 max-w-[22ch] font-display text-[clamp(1.05rem,2.1vw,1.6rem)] leading-tight font-bold">
+                        {h.frase}
+                      </span>
+                      <Link
+                        to={h.destino}
+                        tabIndex={activa ? 0 : -1}
+                        aria-hidden={!activa}
+                        className={`mt-5 mb-1 inline-flex min-h-12 items-center rounded-full bg-crema px-6 font-bold text-verde-profundo transition-colors hover:bg-blanco ${
+                          activa ? 'pointer-events-auto' : 'pointer-events-none'
+                        }`}
+                      >
+                        {h.accion}
+                      </Link>
+                    </div>
+                  </div>
                 )}
               </div>
 
